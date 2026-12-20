@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>데일리픽 계산기 — 모두의카드 환급·전기차 보조금·양도세·대출·카드 소득공제 무료 계산기</title>
-<meta name="description" content="2026~2027년 최신 기준으로 모두의카드(K-패스) 교통비 환급액, 2027 전기차·테슬라 보조금과 실구매가, 부동산 양도소득세, 대출 원리금, 연말정산 카드 소득공제를 입력만 하면 바로 계산해 주는 무료 계산기 5종입니다.">
+<title>데일리픽 계산기 — 환급·세금·대출·주식투자 무료 계산기 8종</title>
+<meta name="description" content="2026~2027년 최신 기준으로 모두의카드(K-패스) 교통비 환급, 2027 전기차·테슬라 보조금, 부동산 양도소득세, 대출 원리금, 연말정산 카드 소득공제, 주식 물타기(평단가), 해외주식 양도소득세, 배당금 복리 투자를 입력만 하면 바로 계산해 주는 무료 계산기 8종입니다.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://dailypick-lab2.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="데일리픽 계산기">
-<meta property="og:title" content="데일리픽 계산기 — 생활 세금·환급·대출·차값 5종 무료 계산기">
-<meta property="og:description" content="모두의카드 환급, 2027 전기차·테슬라 보조금, 양도소득세, 대출 원리금, 연말정산 카드 소득공제를 2026~2027년 최신 기준으로 계산합니다.">
+<meta property="og:title" content="데일리픽 계산기 — 환급·세금·대출·주식투자 8종 무료 계산기">
+<meta property="og:description" content="모두의카드 환급, 2027 전기차·테슬라 보조금, 양도소득세, 대출 원리금, 카드 소득공제, 주식 물타기, 해외주식 양도소득세, 배당 복리 투자를 2026~2027년 최신 기준으로 계산합니다.">
 <meta property="og:url" content="https://dailypick-lab2.github.io/">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
@@ -28,7 +28,7 @@
       "name": "데일리픽 계산기",
       "url": "https://dailypick-lab2.github.io/",
       "inLanguage": "ko-KR",
-      "description": "모두의카드 환급, 전기차 보조금, 양도소득세, 대출 이자, 카드 소득공제를 계산하는 무료 생활 계산기 모음",
+      "description": "모두의카드 환급, 전기차 보조금, 양도소득세, 대출 이자, 카드 소득공제, 주식 물타기, 해외주식 양도소득세, 배당 복리 투자를 계산하는 무료 계산기 모음",
       "publisher": { "@id": "https://dailypick-lab2.github.io/#org" }
     },
     {
@@ -53,6 +53,9 @@
       <a href="capital-gains.html">양도소득세</a>
       <a href="loan-interest.html">대출 이자</a>
       <a href="card-deduction.html">카드 소득공제</a>
+      <a href="stock-average.html">주식 물타기</a>
+      <a href="overseas-stock-tax.html">해외주식 세금</a>
+      <a href="dividend-compound.html">배당 복리</a>
     </nav>
   </div>
 </header>
@@ -60,9 +63,9 @@
 <main>
   <div class="container">
     <section class="hero">
-      <span class="eyebrow">데일리픽 연구소 · 생활 계산기 5종</span>
-      <h1>어려운 생활 세금·환급·대출·차값,<br>입력만 하면 바로 계산됩니다</h1>
-      <p>모두의카드(K-패스) 교통비 환급부터 2027년 전기차·테슬라 보조금, 부동산 양도소득세, 대출 원리금, 연말정산 카드 소득공제까지. 2026년 12월 기준 공식 자료와 개정 세법을 확인해 계산 기준을 맞췄습니다. 입력한 값은 서버로 전송되지 않고 내 브라우저에서만 계산됩니다.</p>
+      <span class="eyebrow">데일리픽 연구소 · 무료 계산기 8종</span>
+      <h1>어려운 생활 세금·환급·대출·주식투자,<br>입력만 하면 바로 계산됩니다</h1>
+      <p>모두의카드(K-패스) 교통비 환급부터 2027년 전기차·테슬라 보조금, 부동산 양도소득세, 대출 원리금, 연말정산 카드 소득공제, 주식 물타기·해외주식 양도소득세·배당 복리 투자까지. 2026년 12월 기준 공식 자료와 개정 세법을 확인해 계산 기준을 맞췄습니다. 입력한 값은 서버로 전송되지 않고 내 브라우저에서만 계산됩니다.</p>
       <div class="hero-meta">
         <span class="chip">✅ 2026-12-20 기준 확인</span>
         <span class="chip">🔒 개인정보 수집 없음</span>
@@ -71,7 +74,8 @@
     </section>
 
     <section class="section" aria-labelledby="calcs-title">
-      <h2 id="calcs-title" style="font-size:1.35rem;letter-spacing:-.02em;margin:26px 0 14px;">바로 써 보는 계산기 5종</h2>
+      <h2 id="calcs-title" style="font-size:1.35rem;letter-spacing:-.02em;margin:26px 0 4px;">바로 써 보는 계산기 8종</h2>
+      <h3 style="font-size:1.02rem;letter-spacing:-.01em;margin:18px 0 4px;color:#1d3b34;">🏠 생활 세금·환급·대출</h3>
       <div class="calc-cards">
         <a class="calc-card" href="kpass.html">
           <span class="icon" aria-hidden="true">🚌</span>
@@ -104,6 +108,28 @@
           <span class="go">공제액 계산하기 →</span>
         </a>
       </div>
+
+      <h3 style="font-size:1.02rem;letter-spacing:-.01em;margin:26px 0 4px;color:#1d3b34;">📈 주식·투자</h3>
+      <div class="calc-cards">
+        <a class="calc-card" href="stock-average.html">
+          <span class="icon" aria-hidden="true">📈</span>
+          <h3>주식 물타기 &amp; 평균단가 계산기</h3>
+          <p>현재 보유 평단가·수량과 추가 매수 단가·수량(또는 추가 투자금)을 넣으면 새 평균단가, 총 보유수량, 본전 도달 상승률, 목표 매도가의 예상 수익금을 원화·달러로 계산합니다.</p>
+          <span class="go">평단가 계산하기 →</span>
+        </a>
+        <a class="calc-card" href="overseas-stock-tax.html">
+          <span class="icon" aria-hidden="true">🌎</span>
+          <h3>해외주식 양도소득세 계산기</h3>
+          <p>연간 매도차익(또는 양도가−취득가−필요경비)과 다른 종목 손실을 넣으면 기본공제 250만 원, 양도소득세 20% + 지방소득세 2% = 22%를 반영한 과세표준·예상 납부세액·세후 순수익을 계산합니다.</p>
+          <span class="go">양도세 계산하기 →</span>
+        </a>
+        <a class="calc-card" href="dividend-compound.html">
+          <span class="icon" aria-hidden="true">💰</span>
+          <h3>배당금 · 복리 투자 시뮬레이터</h3>
+          <p>초기 투자금·월 추가 적립금·연 배당률·성장률·기간을 넣으면 배당 재투자 복리와 배당소득세 15.4%를 반영한 최종 자산과 세후 누적 배당금을 연차별로 보여 줍니다.</p>
+          <span class="go">복리 시뮬레이션 →</span>
+        </a>
+      </div>
     </section>
 
     <section class="article" aria-labelledby="about-service">
@@ -124,6 +150,8 @@
             <tr><td>대중교통 소득공제</td><td>결제수단 무관 40% (12/31 사용분까지)</td><td>우대 폐지 → 신용카드 15%·체크카드 30%. 추가공제 한도 200만/100만 원</td></tr>
             <tr><td>전기차 세제 감면</td><td>개소세 최대 300만·취득세 최대 140만 원</td><td>개소세 200만 원(국회 통과)·취득세 70만 원(정부안, 국회 심의 중)</td></tr>
             <tr><td>양도소득세</td><td>1주택 12억 원 이하 비과세, 5/10 이후 다주택 조정대상지역 중과 재개</td><td>10년 이상 거주·30억 원 이하 1세대 1주택 기본공제 2,500만 원(1/1 양도분부터)</td></tr>
+            <tr><td>해외주식 양도소득세</td><td>기본공제 250만 원, 양도소득세 20% + 지방소득세 2% = 22% (금융투자소득세 폐지)</td><td>동일 (기본공제 250만 원·세율 22% 현행 유지)</td></tr>
+            <tr><td>배당소득세</td><td>소득세 14% + 지방소득세 1.4% = 15.4% 원천징수, 금융소득 연 2,000만 원 초과 시 종합과세</td><td>동일 (현행 15.4%·2,000만 원 기준 유지)</td></tr>
           </tbody>
         </table>
       </div>

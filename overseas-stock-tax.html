@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>해외주식 양도소득세 계산기 (2026~2027) — 250만 원 공제·22% | 데일리픽 계산기</title>
+<meta name="description" content="연간 해외주식 매도차익(양도가−취득가−필요경비)과 다른 종목 손실을 입력하면 기본공제 250만 원, 양도소득세 20% + 지방소득세 2% = 22%를 반영한 과세표준·예상 납부세액·세후 실수령 순수익을 계산합니다.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://dailypick-lab2.github.io/overseas-stock-tax.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="데일리픽 계산기">
+<meta property="og:title" content="해외주식 양도소득세 계산기 — 기본공제 250만 원·세율 22%">
+<meta property="og:description" content="해외주식 연간 양도차익에서 250만 원 기본공제와 22%(양도소득세 20%+지방소득세 2%)를 반영한 예상 세액과 세후 순수익을 계산합니다.">
+<meta property="og:url" content="https://dailypick-lab2.github.io/overseas-stock-tax.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<!-- 애드센스 코드: 승인 후 아래 주석을 풀고 ca-pub-XXXXXXXXXXXXXXXX를 본인 게시자 ID로 바꾸세요.
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "해외주식 양도소득세 계산기",
+      "url": "https://dailypick-lab2.github.io/overseas-stock-tax.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "description": "해외주식 연간 양도차익과 손익통산을 입력해 기본공제 250만 원, 양도소득세 20%와 지방소득세 2%를 반영한 예상 세액을 계산하는 무료 도구",
+      "publisher": { "@type": "Organization", "name": "데일리픽 연구소", "url": "https://dailypick-lab2.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://dailypick-lab2.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "해외주식 양도소득세 계산기", "item": "https://dailypick-lab2.github.io/overseas-stock-tax.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "해외주식 양도소득세는 얼마를 내나요?", "acceptedAnswer": { "@type": "Answer", "text": "해외주식 양도차익에서 연간 기본공제 250만 원을 뺀 과세표준에 양도소득세 20%와 지방소득세 2%(소득세의 10%)를 합친 22%를 적용합니다. 예를 들어 연간 양도차익이 2,000만 원이면 과세표준은 1,750만 원, 예상 납부세액은 385만 원입니다." } },
+        { "@type": "Question", "name": "기본공제 250만 원은 국내주식과 따로 받나요?", "acceptedAnswer": { "@type": "Answer", "text": "아니요. 양도소득 기본공제 250만 원은 국내 상장주식과 해외주식을 합산해 1년에 한 번, 사람당 한 번만 적용됩니다. 국내주식과 해외주식에서 각각 250만 원을 공제받는 것이 아니므로, 국내주식 양도차익이 있다면 해외주식 계산 시 남은 공제 한도를 확인해야 합니다." } },
+        { "@type": "Question", "name": "손익통산(다른 종목 손실 차감)은 어떻게 되나요?", "acceptedAnswer": { "@type": "Answer", "text": "같은 해에 발생한 해외주식 간 손익은 서로 통산합니다. A 종목에서 1,000만 원 수익이 나고 B 종목에서 300만 원 손실이 났다면 양도소득금액은 700만 원이 되며, 여기서 기본공제 250만 원을 빼고 22%를 적용합니다. 이 계산기의 '기존 손실·수수료 차감액'에 다른 종목 손실을 넣으면 됩니다. 국내주식과 해외주식 간 손익통산은 허용되지 않습니다." } },
+        { "@type": "Question", "name": "해외주식 양도소득세는 언제까지 신고·납부하나요?", "acceptedAnswer": { "@type": "Answer", "text": "양도일이 속한 해의 다음 해 5월 1일부터 5월 31일까지 국세청 홈택스에서 자진신고하고 납부합니다. 예를 들어 2026년에 매도한 해외주식의 양도차익은 2027년 5월에 신고합니다. 기한을 넘기면 무신고·과소신고 가산세(20% 또는 10%)와 납부지연 가산세가 붙을 수 있습니다." } },
+        { "@type": "Question", "name": "환율은 언제 기준으로 계산하나요?", "acceptedAnswer": { "@type": "Answer", "text": "양도가액·취득가액은 체결일이 아니라 결제일의 기준환율로 원화로 환산합니다. 증권사마다 환율 적용과 평균단가 산정 방식이 조금씩 다를 수 있고, 매도 후 결제일 환율이 확정되어야 정확한 원화 양도차익이 정해집니다. 이 계산기는 원화 금액을 직접 입력하는 방식이므로 증권사가 안내한 원화 환산 금액을 넣어 주세요." } },
+        { "@type": "Question", "name": "신고하지 않거나 소액이면 어떻게 되나요?", "acceptedAnswer": { "@type": "Answer", "text": "양도차익이 250만 원 이하라 낼 세금이 없어도 신고 의무는 확인해 두는 것이 안전합니다. 신고하지 않으면 무신고 가산세 20%, 과소신고 가산세 10%, 납부지연 가산세(연 10.95%)가 부과될 수 있습니다. 증권사의 해외주식 양도세 신고 대행 서비스나 세무사 상담을 활용하면 누락을 줄일 수 있습니다." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">🧮</span><span>데일리픽 계산기</span></a>
+    <button class="nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-nav">☰</button>
+    <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+      <a href="kpass.html">교통비 환급</a>
+      <a href="ev-subsidy.html">전기차 보조금</a>
+      <a href="capital-gains.html">양도소득세</a>
+      <a href="loan-interest.html">대출 이자</a>
+      <a href="card-deduction.html">카드 소득공제</a>
+      <a href="stock-average.html">주식 물타기</a>
+      <a href="overseas-stock-tax.html" aria-current="page">해외주식 세금</a>
+      <a href="dividend-compound.html">배당 복리</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <div class="page-hero">
+      <span class="eyebrow">🌎 해외주식 세금</span>
+      <h1>해외주식 양도소득세 계산기</h1>
+      <p class="lead">연간 해외주식 <strong>매도차익</strong>(또는 <strong>양도가 − 취득가 − 필요경비</strong>)과 다른 종목 손실을 입력하면 <strong>기본공제 250만 원</strong>을 반영한 과세표준과 <strong>양도소득세 20% + 지방소득세 2% = 22%</strong> 예상 납부세액, 세후 실수령 순수익을 계산합니다. 2026~2027년 현행 기준입니다.</p>
+      <p class="breadcrumb"><a href="index.html">홈</a> › 해외주식 양도소득세 계산기</p>
+    </div>
+
+    <section class="section" aria-label="계산기">
+      <div class="calc-grid">
+        <div class="card">
+          <h2 class="card-title">🧾 해외주식 매도 정보 입력</h2>
+          <form id="ot-form" novalidate>
+            <div class="field">
+              <span class="label">계산 방식</span>
+              <div class="seg" role="radiogroup" aria-label="계산 방식">
+                <label><input type="radio" name="otMode" value="detail" checked><span>양도가·취득가로 입력</span></label>
+                <label><input type="radio" name="otMode" value="gain"><span>총 매도차익으로 입력</span></label>
+              </div>
+              <span class="hint">증권사 거래내역이 있으면 양도가·취득가를, 이미 차익만 알고 있으면 총 매도차익을 고르세요.</span>
+            </div>
+
+            <div id="detailFields">
+              <div class="row-2">
+                <div class="field">
+                  <label for="proceeds">연간 양도가액 (매도금액 합계)</label>
+                  <div class="input-wrap">
+                    <input id="proceeds" type="number" inputmode="numeric" min="0" step="10" value="5000">
+                    <span class="unit">만 원</span>
+                  </div>
+                  <span class="hint">예: 5,000만 원 = 5000</span>
+                </div>
+                <div class="field">
+                  <label for="cost">연간 취득가액 (매수금액 합계)</label>
+                  <div class="input-wrap">
+                    <input id="cost" type="number" inputmode="numeric" min="0" step="10" value="3000">
+                    <span class="unit">만 원</span>
+                  </div>
+                  <span class="hint">예: 3,000만 원 = 3000</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="fees">필요경비 <span class="badge gray">선택</span></label>
+                <div class="input-wrap">
+                  <input id="fees" type="number" inputmode="numeric" min="0" step="1" value="0">
+                  <span class="unit">만 원</span>
+                </div>
+                <span class="hint">매수·매도 수수료, 제세금(거래세) 등. 모르면 0으로 두세요.</span>
+              </div>
+            </div>
+
+            <div id="gainField" class="field hidden">
+              <label for="gain">연간 총 매도차익</label>
+              <div class="input-wrap">
+                <input id="gain" type="number" inputmode="numeric" step="10" value="2000">
+                <span class="unit">만 원</span>
+              </div>
+              <span class="hint">해외주식 전체의 연간 차익 합계. 손실이면 음수(예: -500)로 입력합니다.</span>
+            </div>
+
+            <div class="field">
+              <label for="otherLoss">기존 손실·수수료 차감액 <span class="badge gray">선택</span></label>
+              <div class="input-wrap">
+                <input id="otherLoss" type="number" inputmode="numeric" min="0" step="1" value="0">
+                <span class="unit">만 원</span>
+              </div>
+              <span class="hint">다른 해외주식에서 난 손실이나 위에서 빼지 않은 수수료가 있으면 입력합니다. 양도차익에서 차감(손익통산)합니다.</span>
+            </div>
+          </form>
+        </div>
+
+        <div class="calc-result-col">
+          <div class="result-card" id="result" aria-live="polite"></div>
+          <div class="notice info" style="margin-top:14px;">
+            <strong>참고용 추정입니다.</strong> 해외주식 양도차익은 결제일 기준환율로 원화 환산하고, 국내·해외주식을 합쳐 기본공제 250만 원을 1년에 한 번 적용합니다. 대주주·국내외 주식 손익통산 등은 반영하지 않았으므로 실제 신고 전 증권사 안내나 홈택스 모의계산으로 확인하세요.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="ad-slot" aria-label="광고">
+      <!-- 애드센스 광고 단위 코드를 여기에 붙여넣으세요. -->
+    </aside>
+
+    <article class="article">
+      <h2>해외주식 양도소득세 계산기 사용법</h2>
+      <ol>
+        <li><strong>계산 방식</strong>을 고릅니다. 매도·매수 금액이 있으면 '양도가·취득가로 입력', 이미 연간 차익만 알고 있으면 '총 매도차익으로 입력'을 선택합니다.</li>
+        <li>양도가·취득가 방식이면 <strong>연간 양도가액·취득가액</strong>을 만 원 단위로 넣습니다. 5,000만 원이면 5000, 3,000만 원이면 3000입니다. 수수료 등 <strong>필요경비</strong>가 있으면 함께 넣습니다.</li>
+        <li><strong>기존 손실·수수료 차감액</strong>에는 다른 해외주식 종목에서 난 손실이나 추가로 뺄 수수료를 넣습니다. 같은 해 해외주식 간 손익은 통산되기 때문입니다.</li>
+        <li>결과 카드에서 <strong>과세표준, 양도소득세(20%), 지방소득세(2%), 총 납부세액(22%), 세후 실수령 순수익</strong>을 확인합니다. 양도차익이 250만 원 이하라면 세액이 0원으로 표시됩니다.</li>
+      </ol>
+
+      <h2>해외주식 양도소득세 계산 공식</h2>
+      <div class="callout">
+        양도차익 = 양도가액 − 취득가액 − 필요경비 (또는 연간 총 매도차익)<br>
+        양도소득금액 = 양도차익 − 다른 종목 손실 등 차감액 (손익통산)<br>
+        과세표준 = max(0, 양도소득금액 − 양도소득 기본공제 250만 원)<br>
+        양도소득세 = 과세표준 × 20% / 지방소득세 = 과세표준 × 2%<br>
+        <strong>총 납부세액 = 과세표준 × 22%</strong> · 세후 실수령 순수익 = 양도소득금액 − 총 납부세액
+      </div>
+      <p>예를 들어 연간 양도가액 5,000만 원, 취득가액 3,000만 원이라면 양도차익은 2,000만 원입니다. 여기서 기본공제 250만 원을 빼면 과세표준은 1,750만 원이고, 예상 납부세액은 1,750만 원 × 22% = <strong>385만 원</strong>(양도소득세 350만 원 + 지방소득세 35만 원), 세후 실수령 순수익은 <strong>1,615만 원</strong>입니다.</p>
+      <p>지방소득세는 양도소득세액의 10%를 별도로 붙이는 세금이라 양도소득세 20%에 2%포인트를 더한 22%로 한 번에 계산할 수 있습니다. 이 계산기는 양도소득세와 지방소득세를 나눠서 보여 주고, 합계 22%를 최종 납부세액으로 표시합니다.</p>
+
+      <h2>기본공제 250만 원과 손익통산</h2>
+      <p>해외주식 양도소득에는 <strong>연간 250만 원</strong>의 양도소득 기본공제가 적용됩니다. 이 공제는 국내 상장주식과 해외주식을 <strong>합산해 1년에 한 번, 사람당 한 번</strong>만 받을 수 있습니다. 국내주식에서 이미 기본공제를 다 썼다면 해외주식 양도차익 전액이 과세표준이 되고, 반대로 국내주식 양도차익이 없다면 해외주식에서 250만 원을 공제받습니다. 부부라면 각자 250만 원씩 공제받을 수 있으므로 계좌 명의에 따라 세금이 달라질 수 있습니다.</p>
+      <p>같은 해에 매도한 해외주식끼리는 이익과 손실을 서로 합쳐 <strong>손익통산</strong>합니다. A 종목에서 1,000만 원 수익이 나고 B 종목에서 300만 원 손실이 났다면 양도소득금액은 700만 원이고, 여기서 기본공제 250만 원을 빼 450만 원에 22%를 적용해 99만 원을 냅니다. 다만 국내주식과 해외주식 사이의 손익통산은 허용되지 않으므로 따로 계산해야 합니다. 연말이 가까워지면 손실 종목을 매도해 손익을 통산하는 절세 방법도 많이 쓰이는데, 같은 종목을 다시 매수하기 전에 매도 주문이 체결되어야 양도소득세 계산에 반영된다는 점을 증권사 안내에서 확인하세요.</p>
+
+      <h2>신고·납부 일정과 가산세</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>구분</th><th>내용</th></tr></thead>
+          <tbody>
+            <tr><td>과세 대상</td><td>해당 연도 1월 1일~12월 31일(결제일 기준) 해외주식 매도로 발생한 양도차익</td></tr>
+            <tr><td>신고·납부 기간</td><td>다음 해 5월 1일~5월 31일 (예: 2026년 양도분 → 2027년 5월)</td></tr>
+            <tr><td>신고 방법</td><td>국세청 홈택스 자진신고 또는 증권사 신고 대행·세무대리</td></tr>
+            <tr><td>세율</td><td>양도소득세 20% + 지방소득세 2% = 22%</td></tr>
+            <tr><td>기본공제</td><td>연간 250만 원 (국내·해외주식 합산 1회)</td></tr>
+            <tr><td>가산세</td><td>무신고 20% · 과소신고 10% · 납부지연 연 10.95%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>해외주식은 국내주식과 달리 <strong>투자자가 직접 신고·납부</strong>해야 합니다. 증권사에서 일괄 대행해 주지 않아도 대행 신고 서비스를 제공하는 곳이 많으므로 이용 중인 증권사 앱에서 양도소득세 메뉴를 확인해 보세요. 타 증권사에서 발생한 양도차익도 모두 합산해 신고해야 하므로, 계좌가 여러 곳이라면 증권사별 손익을 모아서 계산해야 합니다.</p>
+
+      <h2>절세를 위한 실전 체크리스트</h2>
+      <ul>
+        <li><strong>연말 손익통산을 확인하세요.</strong> 수익 종목과 손실 종목을 함께 정리하면 과세표준을 줄일 수 있습니다. 손실 매도는 결제일까지 해당 연도로 잡히므로 증권사가 안내하는 최종 매매일을 확인하세요.</li>
+        <li><strong>결제일 기준환율을 기억하세요.</strong> 양도가액·취득가액은 체결일이 아니라 결제일 기준환율로 원화 환산합니다. 환율이 크게 움직이는 시기에는 같은 달러 수익이라도 원화 양도차익이 달라집니다.</li>
+        <li><strong>기본공제 250만 원은 한 번뿐입니다.</strong> 국내주식과 해외주식 양도차익이 둘 다 있다면 어느 쪽에서 공제할지 고려해 계산해야 합니다.</li>
+        <li><strong>신고 기한을 놓치지 마세요.</strong> 다음 해 5월 1일~31일이 지나면 가산세가 붙습니다. 5월 종합소득세 신고 기간과 겹치므로 미리 서류를 준비해 두세요.</li>
+      </ul>
+
+      <h2>자주 묻는 질문</h2>
+      <div class="faq">
+        <details>
+          <summary>해외주식 양도소득세는 얼마를 내나요?</summary>
+          <div class="a"><p>해외주식 양도차익에서 연간 기본공제 250만 원을 뺀 과세표준에 양도소득세 20%와 지방소득세 2%(소득세의 10%)를 합친 22%를 적용합니다. 예를 들어 연간 양도차익이 2,000만 원이면 과세표준은 1,750만 원, 예상 납부세액은 385만 원입니다.</p></div>
+        </details>
+        <details>
+          <summary>기본공제 250만 원은 국내주식과 따로 받나요?</summary>
+          <div class="a"><p>아니요. 양도소득 기본공제 250만 원은 국내 상장주식과 해외주식을 합산해 1년에 한 번, 사람당 한 번만 적용됩니다. 국내주식과 해외주식에서 각각 250만 원을 공제받는 것이 아니므로, 국내주식 양도차익이 있다면 해외주식 계산 시 남은 공제 한도를 확인해야 합니다.</p></div>
+        </details>
+        <details>
+          <summary>손익통산(다른 종목 손실 차감)은 어떻게 되나요?</summary>
+          <div class="a"><p>같은 해에 발생한 해외주식 간 손익은 서로 통산합니다. A 종목에서 1,000만 원 수익이 나고 B 종목에서 300만 원 손실이 났다면 양도소득금액은 700만 원이 되며, 여기서 기본공제 250만 원을 빼고 22%를 적용합니다. 이 계산기의 '기존 손실·수수료 차감액'에 다른 종목 손실을 넣으면 됩니다. 국내주식과 해외주식 간 손익통산은 허용되지 않습니다.</p></div>
+        </details>
+        <details>
+          <summary>해외주식 양도소득세는 언제까지 신고·납부하나요?</summary>
+          <div class="a"><p>양도일이 속한 해의 다음 해 5월 1일부터 5월 31일까지 국세청 홈택스에서 자진신고하고 납부합니다. 예를 들어 2026년에 매도한 해외주식의 양도차익은 2027년 5월에 신고합니다. 기한을 넘기면 무신고·과소신고 가산세(20% 또는 10%)와 납부지연 가산세가 붙을 수 있습니다.</p></div>
+        </details>
+        <details>
+          <summary>환율은 언제 기준으로 계산하나요?</summary>
+          <div class="a"><p>양도가액·취득가액은 체결일이 아니라 결제일의 기준환율로 원화로 환산합니다. 증권사마다 환율 적용과 평균단가 산정 방식이 조금씩 다를 수 있고, 매도 후 결제일 환율이 확정되어야 정확한 원화 양도차익이 정해집니다. 이 계산기는 원화 금액을 직접 입력하는 방식이므로 증권사가 안내한 원화 환산 금액을 넣어 주세요.</p></div>
+        </details>
+        <details>
+          <summary>신고하지 않거나 소액이면 어떻게 되나요?</summary>
+          <div class="a"><p>양도차익이 250만 원 이하라 낼 세금이 없어도 신고 의무는 확인해 두는 것이 안전합니다. 신고하지 않으면 무신고 가산세 20%, 과소신고 가산세 10%, 납부지연 가산세(연 10.95%)가 부과될 수 있습니다. 증권사의 해외주식 양도세 신고 대행 서비스나 세무사 상담을 활용하면 누락을 줄일 수 있습니다.</p></div>
+        </details>
+      </div>
+
+      <div class="sources">
+        <strong>자료 출처 및 기준일</strong>
+        <ul>
+          <li>소득세법 제94조(양도소득)·제95조(양도소득금액)·제103조(양도소득 기본공제)·제104조(세율)·제110조(신고기한), 지방세법 제103조의13(개인지방소득세) — 국가법령정보센터</li>
+          <li>국세청 홈택스 해외주식 양도소득세 신고 안내 및 국세청 「해외주식 양도소득세 과세 안내」</li>
+          <li>증권사 해외주식 세금 안내(2026-12 기준): 기본공제 250만 원, 양도소득세 20% + 지방소득세 2% = 22%, 다음 해 5월 신고 — 토스증권(2026-12-09)·우리투자증권·하나증권·미래에셋증권 공시</li>
+          <li>2026년 현행 기준(금융투자소득세 폐지 확정, 2026~2027년 250만 원 공제·22% 세율 유지). 기준일: 2026년 12월 20일.</li>
+        </ul>
+        이 계산기는 단순화된 추정 도구로, 대주주 여부, 국내주식 손익통산, 해외주식 간 손익통산 세부 규정, 배당소득 등 다른 소득과의 합산은 반영하지 않았습니다. 실제 신고 전 국세청 홈택스와 증권사 안내를 확인하세요.
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-links">
+      <a href="about.html">소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="contact.html">문의</a>
+    </div>
+    <p>데일리픽 계산기는 입력한 값을 서버로 전송하지 않고 브라우저에서만 계산합니다. 계산 결과는 참고용이며 법적·재무적 조언이 아닙니다.</p>
+    <p>© 2026–2027 데일리픽 연구소 · dailypick_lab1@naver.com</p>
+  </div>
+</footer>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/calc-overseas-tax.js"></script>
+<script>
+(function () {
+  'use strict';
+  var api = window.DailyPick.overseasTax;
+  var DP = window.DP, $ = DP.$;
+  var form = $('#ot-form');
+  var elProceeds = $('#proceeds'), elCost = $('#cost'), elFees = $('#fees'), elGain = $('#gain'), elLoss = $('#otherLoss');
+  var detailFields = $('#detailFields'), gainField = $('#gainField');
+  var out = $('#result');
+
+  function modeOf() {
+    var c = document.querySelector('input[name="otMode"]:checked');
+    return c ? c.value : 'detail';
+  }
+  function mw(x) { return trimMan(x) + '만 원'; }
+  function trimMan(x) {
+    var r = Math.round(x * 10) / 10;
+    return DP.fmtNum(r, Math.abs(r - Math.round(r)) < 1e-9 ? 0 : 1);
+  }
+  function big(man) {
+    var sign = man < 0 ? '-' : '';
+    var a = Math.abs(man);
+    var eok = Math.floor(a / 10000);
+    var rest = Math.round((a - eok * 10000) * 10) / 10;
+    if (eok > 0) return sign + eok.toLocaleString('ko-KR') + '억 ' + (rest > 0 ? trimMan(rest) + '만 원' : '원');
+    return sign + trimMan(a) + '만 원';
+  }
+  function row(label, value, cls) {
+    return '<li class="' + (cls || '') + '"><span class="k">' + label + '</span><span class="v">' + value + '</span></li>';
+  }
+
+  function render() {
+    var mode = modeOf();
+    detailFields.classList.toggle('hidden', mode !== 'detail');
+    gainField.classList.toggle('hidden', mode !== 'gain');
+
+    var r = api.calc({
+      mode: mode,
+      proceeds: DP.num(elProceeds, 0),
+      cost: DP.num(elCost, 0),
+      fees: DP.num(elFees, 0),
+      gain: DP.num(elGain, 0),
+      otherLoss: DP.num(elLoss, 0)
+    });
+
+    var html = '';
+    html += '<span class="result-head">2026~2027년 현행 기준 · ' + (mode === 'gain' ? '총 매도차익 입력' : '양도가−취득가 입력') + '</span>';
+    html += '<div class="result-label">예상 납부세액 (양도소득세 20% + 지방소득세 2%)</div>';
+    html += '<div class="result-value">' + (r.totalTax > 0 ? big(r.totalTax) : '0원') + '</div>';
+    if (r.taxFree) {
+      if (r.netGain <= 0) {
+        html += '<p class="result-sub">양도소득금액이 ' + big(r.netGain) + '으로 손실이거나 0원이라 <strong>납부할 세금이 없습니다.</strong></p>';
+      } else {
+        html += '<p class="result-sub">양도소득금액 ' + big(r.netGain) + '이 기본공제 250만 원 이하라 <strong>납부할 세금이 없습니다.</strong></p>';
+      }
+    } else {
+      html += '<p class="result-sub">과세표준 ' + mw(r.taxableBase) + ' × 22% · 세후 실수령 순수익 ' + big(r.afterTaxProfit) + ' (실효세율 ' + DP.fmtNum(r.effectiveRate * 100, 1) + '%)</p>';
+    }
+
+    html += '<ul class="breakdown">';
+    if (mode === 'gain') {
+      html += row('연간 총 매도차익', mw(r.rawGain));
+    } else {
+      html += row('양도가액', mw(r.proceeds));
+      html += row('취득가액', '− ' + mw(r.cost));
+      html += row('필요경비', '− ' + mw(r.fees));
+      html += row('양도차익 (양도가 − 취득가 − 필요경비)', mw(r.rawGain));
+    }
+    html += row('기존 손실·수수료 차감액', '− ' + mw(r.lossOffset));
+    html += row('양도소득금액 (손익통산 후)', mw(r.netGain));
+    html += row('양도소득 기본공제', '− ' + mw(r.deduction) + (r.deduction < r.basicDeduction ? ' (250만 원 중 ' + mw(r.deduction) + ')' : ''));
+    html += row('과세표준', mw(r.taxableBase));
+    html += row('양도소득세 (20%)', mw(r.incomeTax));
+    html += row('지방소득세 (2%)', mw(r.localTax));
+    html += row('총 납부세액 (22%)', big(r.totalTax), 'total');
+    html += row('세후 실수령 순수익', big(r.afterTaxProfit), 'best');
+    html += '</ul>';
+    html += '<p class="result-note">다음 해 5월 1일~31일 국세청 홈택스에서 자진신고·납부합니다. 양도가액·취득가액은 결제일 기준환율로 원화 환산하며, 타 증권사 해외주식 손익도 합산해야 합니다. 무신고 20%·과소신고 10%·납부지연 연 10.95% 가산세가 붙을 수 있습니다.</p>';
+    out.innerHTML = html;
+  }
+
+  form.addEventListener('input', render);
+  form.addEventListener('change', render);
+  render();
+})();
+</script>
+</body>
+</html>

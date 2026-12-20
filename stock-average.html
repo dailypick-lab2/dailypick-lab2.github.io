@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주식 물타기 &amp; 평균단가 계산기 — 목표 수익률까지 | 데일리픽 계산기</title>
+<meta name="description" content="보유 평단가·수량과 추가 매수 단가·수량(또는 추가 투자금)을 넣으면 새 평균단가, 총 보유수량, 본전 도달 상승률, 목표 매도가의 예상 수익금·수익률을 원화·달러로 계산합니다.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://dailypick-lab2.github.io/stock-average.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="데일리픽 계산기">
+<meta property="og:title" content="주식 물타기 &amp; 평균단가 계산기 — 새 평단가·본전 도달 상승률·목표 수익률">
+<meta property="og:description" content="추가 매수 후 새 평균단가와 본전 도달 상승률, 목표 매도가의 예상 수익금을 원화·달러로 바로 계산합니다.">
+<meta property="og:url" content="https://dailypick-lab2.github.io/stock-average.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<!-- 애드센스 코드: 승인 후 아래 주석을 풀고 ca-pub-XXXXXXXXXXXXXXXX를 본인 게시자 ID로 바꾸세요.
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "주식 물타기 & 평균단가 계산기",
+      "url": "https://dailypick-lab2.github.io/stock-average.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "description": "보유 평단가·수량과 추가 매수 단가·수량(또는 추가 투자금)을 입력해 새 평균단가, 본전 도달 상승률, 목표 수익률을 계산하는 무료 도구",
+      "publisher": { "@type": "Organization", "name": "데일리픽 연구소", "url": "https://dailypick-lab2.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://dailypick-lab2.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "주식 물타기 계산기", "item": "https://dailypick-lab2.github.io/stock-average.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "주식 물타기(평단가 낮추기)는 어떻게 계산하나요?", "acceptedAnswer": { "@type": "Answer", "text": "새 평균단가 = (기존 평단가 × 기존 보유수량 + 추가 매수 단가 × 추가 매수 수량) ÷ (기존 보유수량 + 추가 매수 수량)입니다. 예를 들어 80,000원에 100주를 보유한 상태에서 60,000원에 50주를 추가 매수하면 총 매수금액은 1,100만 원, 총 수량은 150주, 새 평단가는 약 73,333원이 됩니다." } },
+        { "@type": "Question", "name": "추가 투자금을 넣으면 수량은 어떻게 계산되나요?", "acceptedAnswer": { "@type": "Answer", "text": "추가 매수 방식을 '투자금으로 입력'으로 바꾸면 추가 수량 = 추가 투자금 ÷ 추가 매수 단가로 자동 계산됩니다. 예를 들어 100달러에 800달러어치를 추가 매수하면 8주가 더해지고, 이 수량과 금액으로 새 평균단가를 계산합니다. 소수점 주식도 같은 방식으로 반영됩니다." } },
+        { "@type": "Question", "name": "본전 도달 상승률은 무엇을 기준으로 하나요?", "acceptedAnswer": { "@type": "Answer", "text": "현재 주가에서 새 평균단가까지 올라가야 하는 비율입니다. 본전 도달 상승률 = (새 평단가 ÷ 현재 주가 − 1) × 100으로 계산하며, 예를 들어 새 평단가 73,333원이고 현재 주가가 70,000원이면 약 4.76% 상승해야 본전에 도달합니다. 현재 주가가 새 평단가보다 높으면 이미 평가이익 구간이므로 음수로 표시됩니다." } },
+        { "@type": "Question", "name": "목표 매도가의 예상 수익금은 어떻게 계산하나요?", "acceptedAnswer": { "@type": "Answer", "text": "예상 수익금 = (목표 매도가 − 새 평균단가) × 총 보유수량이고, 수익률 = (목표 매도가 ÷ 새 평균단가 − 1) × 100입니다. 예를 들어 새 평단가 73,333원, 150주 상태에서 목표 매도가가 75,000원이면 예상 수익금은 250,000원, 새 평단가 대비 수익률은 약 2.27%입니다." } },
+        { "@type": "Question", "name": "원화·달러 해외주식도 계산되나요?", "acceptedAnswer": { "@type": "Answer", "text": "네. 통화 선택에서 '달러(USD)'를 고르면 같은 공식을 달러 단위로 적용해 평단가와 수익금을 달러로 표시합니다. 원화와 달러를 오갈 때 환율 환산은 하지 않으므로, 입력하는 가격과 금액을 모두 같은 통화로 맞춰 주세요." } },
+        { "@type": "Question", "name": "수수료·세금도 반영되나요?", "acceptedAnswer": { "@type": "Answer", "text": "아니요. 이 계산기는 단순 평균단가 계산 도구로, 매매 수수료와 거래세, 해외주식 양도소득세(기본공제 250만 원·22%)는 반영하지 않았습니다. 실제 수익률을 확인할 때는 수수료와 세금을 따로 빼고 계산하시길 권합니다." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">🧮</span><span>데일리픽 계산기</span></a>
+    <button class="nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-nav">☰</button>
+    <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+      <a href="kpass.html">교통비 환급</a>
+      <a href="ev-subsidy.html">전기차 보조금</a>
+      <a href="capital-gains.html">양도소득세</a>
+      <a href="loan-interest.html">대출 이자</a>
+      <a href="card-deduction.html">카드 소득공제</a>
+      <a href="stock-average.html" aria-current="page">주식 물타기</a>
+      <a href="overseas-stock-tax.html">해외주식 세금</a>
+      <a href="dividend-compound.html">배당 복리</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <div class="page-hero">
+      <span class="eyebrow">📈 주식·투자</span>
+      <h1>주식 물타기 &amp; 평균단가 계산기</h1>
+      <p class="lead">현재 보유 평단가·수량과 <strong>추가 매수 단가·수량(또는 추가 투자금)</strong>을 넣으면 <strong>새 평균단가, 총 보유수량, 총 매수금액, 본전 도달 상승률</strong>을 바로 계산합니다. 목표 매도가를 함께 입력하면 예상 수익금과 수익률까지 보여 드립니다. 원화와 달러(해외주식) 모두 지원합니다.</p>
+      <p class="breadcrumb"><a href="index.html">홈</a> › 주식 물타기 계산기</p>
+    </div>
+
+    <section class="section" aria-label="계산기">
+      <div class="calc-grid">
+        <div class="card">
+          <h2 class="card-title">🧾 보유·추가 매수 정보 입력</h2>
+          <form id="sa-form" novalidate>
+            <div class="field">
+              <span class="label">통화</span>
+              <div class="seg" role="radiogroup" aria-label="통화 선택">
+                <label><input type="radio" name="currency" value="krw" checked><span>원화 (KRW)</span></label>
+                <label><input type="radio" name="currency" value="usd"><span>달러 (USD)</span></label>
+              </div>
+              <span class="hint">해외주식을 계산할 때는 '달러'를 고르고 가격·금액을 모두 달러로 입력하세요.</span>
+            </div>
+
+            <div class="row-2">
+              <div class="field">
+                <label for="avgPrice">현재 보유 평단가</label>
+                <div class="input-wrap">
+                  <input id="avgPrice" type="number" inputmode="decimal" min="0" step="0.01" value="80000">
+                  <span class="unit price-unit">원</span>
+                </div>
+                <span class="hint">예: 80,000원 → 80000</span>
+              </div>
+              <div class="field">
+                <label for="qty">현재 보유 수량</label>
+                <div class="input-wrap">
+                  <input id="qty" type="number" inputmode="decimal" min="0" step="0.0001" value="100">
+                  <span class="unit">주</span>
+                </div>
+                <span class="hint">소수점 주식도 입력할 수 있습니다.</span>
+              </div>
+            </div>
+
+            <div class="row-2">
+              <div class="field">
+                <label for="currentPrice">현재 주가 <span class="badge gray">본전 기준</span></label>
+                <div class="input-wrap">
+                  <input id="currentPrice" type="number" inputmode="decimal" min="0" step="0.01" value="70000">
+                  <span class="unit price-unit">원</span>
+                </div>
+                <span class="hint">현재가에서 새 평단가까지 몇 % 올라야 본전인지 계산합니다.</span>
+              </div>
+              <div class="field">
+                <label for="targetPrice">목표 매도가 <span class="badge gray">선택</span></label>
+                <div class="input-wrap">
+                  <input id="targetPrice" type="number" inputmode="decimal" min="0" step="0.01" value="75000">
+                  <span class="unit price-unit">원</span>
+                </div>
+                <span class="hint">목표가에 팔면 예상 수익금·수익률을 보여 줍니다.</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="label">추가 매수 입력 방식</span>
+              <div class="seg" role="radiogroup" aria-label="추가 매수 입력 방식">
+                <label><input type="radio" name="addMode" value="qty" checked><span>수량으로 입력</span></label>
+                <label><input type="radio" name="addMode" value="amount"><span>투자금으로 입력</span></label>
+              </div>
+            </div>
+
+            <div class="row-2">
+              <div class="field">
+                <label for="addPrice">추가 매수 단가</label>
+                <div class="input-wrap">
+                  <input id="addPrice" type="number" inputmode="decimal" min="0" step="0.01" value="60000">
+                  <span class="unit price-unit">원</span>
+                </div>
+                <span class="hint">추가로 살 때의 주가</span>
+              </div>
+              <div class="field" id="addQtyField">
+                <label for="addQty">추가 매수 수량</label>
+                <div class="input-wrap">
+                  <input id="addQty" type="number" inputmode="decimal" min="0" step="0.0001" value="50">
+                  <span class="unit">주</span>
+                </div>
+                <span class="hint">예: 50주 → 50</span>
+              </div>
+              <div class="field hidden" id="addAmountField">
+                <label for="addAmount">추가 투자금</label>
+                <div class="input-wrap">
+                  <input id="addAmount" type="number" inputmode="decimal" min="0" step="0.01" value="3000000">
+                  <span class="unit price-unit">원</span>
+                </div>
+                <span class="hint">추가 투자금 ÷ 추가 매수 단가 = 추가 수량</span>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="calc-result-col">
+          <div class="result-card" id="result" aria-live="polite"></div>
+          <div class="notice info" style="margin-top:14px;">
+            <strong>계산 가정</strong> — 수수료·거래세·양도소득세는 반영하지 않은 단순 평단가 계산입니다. '현재가 기준 본전 도달 상승률'은 현재 주가에서 새 평단가까지 올라가야 하는 비율입니다. 통화를 바꿀 때 환율 환산은 하지 않습니다.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="ad-slot" aria-label="광고">
+      <!-- 애드센스 광고 단위 코드를 여기에 붙여넣으세요. -->
+    </aside>
+
+    <article class="article">
+      <h2>주식 물타기 계산기 사용법</h2>
+      <ol>
+        <li><strong>통화</strong>를 고릅니다. 국내 주식은 원화(KRW), 미국 등 해외 주식은 달러(USD)를 선택합니다.</li>
+        <li><strong>현재 보유 평단가와 수량</strong>을 입력합니다. 증권사 앱에 표시되는 평균매입단가와 보유 수량을 그대로 넣으면 됩니다.</li>
+        <li><strong>현재 주가</strong>를 입력하면 새 평단가까지 몇 % 올라야 본전이 되는지 계산해 줍니다. <strong>목표 매도가</strong>를 넣으면 그 가격에 팔았을 때의 예상 수익금과 수익률도 함께 나옵니다.</li>
+        <li><strong>추가 매수 단가</strong>와 <strong>추가 매수 수량</strong>을 입력합니다. "얼마어치 더 살까"를 정했다면 입력 방식을 <strong>투자금으로 입력</strong>으로 바꾸고 추가 투자금을 넣으면 수량을 자동으로 계산합니다.</li>
+      </ol>
+
+      <h2>물타기(평단가) 계산 공식</h2>
+      <div class="callout">
+        새 평균단가 = (기존 평단가 × 기존 보유수량 + 추가 매수 단가 × 추가 매수 수량) ÷ (기존 보유수량 + 추가 매수 수량)<br><br>
+        추가 투자금 입력 시: 추가 매수 수량 = 추가 투자금 ÷ 추가 매수 단가<br>
+        본전 도달 상승률 = (새 평균단가 ÷ 현재 주가 − 1) × 100<br>
+        목표가 예상 수익금 = (목표 매도가 − 새 평균단가) × 총 보유수량<br>
+        목표가 수익률 = (목표 매도가 ÷ 새 평균단가 − 1) × 100
+      </div>
+      <p>예를 들어 <strong>80,000원에 100주</strong>를 보유한 상태에서 <strong>60,000원에 50주</strong>를 추가 매수하면 기존 매수금액 800만 원에 추가 매수금액 300만 원을 더해 총 매수금액은 1,100만 원, 총 보유수량은 150주가 됩니다. 새 평균단가는 1,100만 원 ÷ 150주 ≈ <strong>73,333원</strong>으로 기존 평단가보다 약 8.33% 낮아집니다. 현재 주가가 70,000원이라면 새 평단가까지 약 4.76% 올라야 본전이고, 목표 매도가를 75,000원으로 잡으면 예상 수익금은 약 250,000원(새 평단가 대비 2.27%)입니다.</p>
+
+      <h2>물타기, 언제 유리하고 언제 위험한가요</h2>
+      <p>물타기는 평단가를 낮춰 본전 도달 가격을 끌어내리는 방법이지만, <strong>추가 매수한 금액만큼 투자 원금과 위험이 커진다</strong>는 점을 잊기 쉽습니다. 위 예시에서 평단가는 8.33% 낮아졌지만 총 투자금은 800만 원에서 1,100만 원으로 늘었고, 주가가 추가로 하락하면 손실 금액도 그만큼 커집니다.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>상황</th><th>물타기가 유리한 경우</th><th>신중해야 하는 경우</th></tr></thead>
+          <tbody>
+            <tr><td>기업·산업 전망</td><td>실적과 성장성이 유지되고 일시적으로 주가만 하락</td><td>실적 악화·구조적 하락·상장폐지 위험 등 근본 이유가 있는 경우</td></tr>
+            <tr><td>투자 비중</td><td>해당 종목 비중이 전체 포트폴리오의 일부로 관리되는 경우</td><td>한 종목에 자산 대부분을 쏟아 넣게 되는 경우</td></tr>
+            <tr><td>현금 여력</td><td>여유 자금으로 추가 매수하고 생활비·비상금이 남는 경우</td><td>빌린 돈이나 꼭 필요한 자금을 투입하는 경우</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>평단가가 낮아졌다는 사실만으로 좋은 투자였다고 판단하기보다는, <strong>추가 매수 후 총 투자금과 손실 한도</strong>를 먼저 확인하는 것이 안전합니다. 이 계산기의 결과 카드에서도 새 평단가와 함께 총 매수금액과 총 보유수량을 함께 보여 주는 이유입니다.</p>
+
+      <h2>목표 수익률로 목표 매도가 역산하기</h2>
+      <p>평단가를 낮춘 뒤에는 "몇 % 오르면 팔까"를 정하기 쉽습니다. 목표 수익률을 r%라고 하면 목표 매도가 = 새 평단가 × (1 + r ÷ 100)입니다. 예를 들어 새 평단가가 73,333원이고 목표 수익률을 5%로 잡으면 목표 매도가는 약 77,000원입니다. 이 값을 '목표 매도가' 칸에 넣으면 예상 수익금과 수익률이 자동으로 갱신됩니다.</p>
+      <p>반대로 현재 주가에서 목표 매도가까지의 상승률도 함께 보여 주므로, 단기 반등으로 도달 가능한 가격인지, 아니면 장기 보유 계획이 필요한 가격인지 가늠하기 좋습니다. 목표 매도가를 비워 두면 평단가와 본전 도달 상승률만 계산합니다.</p>
+
+      <h2>해외주식은 달러로 계산하세요</h2>
+      <p>미국 등 해외 주식은 '달러(USD)'를 선택해 평단가·현재가·추가 매수 단가·목표 매도가를 모두 달러로 입력하면 됩니다. 예를 들어 평단가 150달러에 10주를 보유한 상태에서 100달러에 800달러어치를 추가 매수하면 8주가 더해져 총 18주, 총 매수금액 2,300달러, 새 평단가는 약 127.78달러가 됩니다. 이 계산기는 통화 기호만 바꿔 같은 공식을 적용하며, 원화 환산 환율은 반영하지 않습니다.</p>
+      <p>해외주식의 실제 실현 수익은 매도 후 <strong>해외주식 양도소득세</strong>(연간 기본공제 250만 원, 양도소득세 20% + 지방소득세 2% = 22%)와 환율 변동의 영향을 받습니다. 별도의 <a href="overseas-stock-tax.html">해외주식 양도소득세 계산기</a>에서 예상 세액을 함께 확인해 보세요.</p>
+
+      <h2>자주 묻는 질문</h2>
+      <div class="faq">
+        <details>
+          <summary>주식 물타기(평단가 낮추기)는 어떻게 계산하나요?</summary>
+          <div class="a"><p>새 평균단가 = (기존 평단가 × 기존 보유수량 + 추가 매수 단가 × 추가 매수 수량) ÷ (기존 보유수량 + 추가 매수 수량)입니다. 예를 들어 80,000원에 100주를 보유한 상태에서 60,000원에 50주를 추가 매수하면 총 매수금액은 1,100만 원, 총 수량은 150주, 새 평단가는 약 73,333원이 됩니다.</p></div>
+        </details>
+        <details>
+          <summary>추가 투자금을 넣으면 수량은 어떻게 계산되나요?</summary>
+          <div class="a"><p>추가 매수 방식을 '투자금으로 입력'으로 바꾸면 추가 수량 = 추가 투자금 ÷ 추가 매수 단가로 자동 계산됩니다. 예를 들어 100달러에 800달러어치를 추가 매수하면 8주가 더해지고, 이 수량과 금액으로 새 평균단가를 계산합니다. 소수점 주식도 같은 방식으로 반영됩니다.</p></div>
+        </details>
+        <details>
+          <summary>본전 도달 상승률은 무엇을 기준으로 하나요?</summary>
+          <div class="a"><p>현재 주가에서 새 평균단가까지 올라가야 하는 비율입니다. 본전 도달 상승률 = (새 평단가 ÷ 현재 주가 − 1) × 100으로 계산하며, 예를 들어 새 평단가 73,333원이고 현재 주가가 70,000원이면 약 4.76% 상승해야 본전에 도달합니다. 현재 주가가 새 평단가보다 높으면 이미 평가이익 구간이므로 음수로 표시됩니다.</p></div>
+        </details>
+        <details>
+          <summary>목표 매도가의 예상 수익금은 어떻게 계산하나요?</summary>
+          <div class="a"><p>예상 수익금 = (목표 매도가 − 새 평균단가) × 총 보유수량이고, 수익률 = (목표 매도가 ÷ 새 평균단가 − 1) × 100입니다. 예를 들어 새 평단가 73,333원, 150주 상태에서 목표 매도가가 75,000원이면 예상 수익금은 250,000원, 새 평단가 대비 수익률은 약 2.27%입니다.</p></div>
+        </details>
+        <details>
+          <summary>원화·달러 해외주식도 계산되나요?</summary>
+          <div class="a"><p>네. 통화 선택에서 '달러(USD)'를 고르면 같은 공식을 달러 단위로 적용해 평단가와 수익금을 달러로 표시합니다. 원화와 달러를 오갈 때 환율 환산은 하지 않으므로, 입력하는 가격과 금액을 모두 같은 통화로 맞춰 주세요.</p></div>
+        </details>
+        <details>
+          <summary>수수료·세금도 반영되나요?</summary>
+          <div class="a"><p>아니요. 이 계산기는 단순 평균단가 계산 도구로, 매매 수수료와 거래세, 해외주식 양도소득세(기본공제 250만 원·22%)는 반영하지 않았습니다. 실제 수익률을 확인할 때는 수수료와 세금을 따로 빼고 계산하시길 권합니다.</p></div>
+        </details>
+      </div>
+
+      <div class="sources">
+        <strong>참고</strong>
+        <ul>
+          <li>평균단가·수익률 계산식은 증권사 평균매입단가 산정 방식(총 매입금액 ÷ 총 보유수량)을 단순화한 것입니다.</li>
+          <li>증권사별로 평단가에 수수료 반영 여부, 소수점 주식 처리, 환율 적용 기준이 다를 수 있으므로 실제 평단가는 이용 증권사 앱에서 확인하세요.</li>
+          <li>기준일: 2026년 12월 20일.</li>
+        </ul>
+        이 계산기는 참고용이며 특정 종목의 매수·매도 권유나 투자 조언이 아닙니다. 투자 판단과 손실의 책임은 투자자 본인에게 있습니다.
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-links">
+      <a href="about.html">소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="contact.html">문의</a>
+    </div>
+    <p>데일리픽 계산기는 입력한 값을 서버로 전송하지 않고 브라우저에서만 계산합니다. 계산 결과는 참고용이며 법적·재무적 조언이 아닙니다.</p>
+    <p>© 2026–2027 데일리픽 연구소 · dailypick_lab1@naver.com</p>
+  </div>
+</footer>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/calc-stock-avg.js"></script>
+<script>
+(function () {
+  'use strict';
+  var api = window.DailyPick.stockAvg;
+  var DP = window.DP, $ = DP.$;
+  var form = $('#sa-form');
+  var elAvg = $('#avgPrice'), elQty = $('#qty'), elCur = $('#currentPrice'), elTarget = $('#targetPrice');
+  var elAddPrice = $('#addPrice'), elAddQty = $('#addQty'), elAddAmount = $('#addAmount');
+  var qtyField = $('#addQtyField'), amountField = $('#addAmountField');
+  var out = $('#result');
+
+  function radio(name, def) {
+    var c = document.querySelector('input[name="' + name + '"]:checked');
+    return c ? c.value : def;
+  }
+  function fmtPrice(x, cur) {
+    if (cur === 'usd') return '$' + DP.fmtNum(x, 2);
+    return DP.fmtNum(Math.round(x), 0) + '원';
+  }
+  function fmtAmount(x, cur) {
+    if (cur === 'usd') return '$' + DP.fmtNum(x, 2);
+    return DP.fmtNum(Math.round(x), 0) + '원';
+  }
+  function shares(x) {
+    var whole = Math.abs(x - Math.round(x)) < 1e-9;
+    return DP.fmtNum(x, whole ? 0 : 2) + '주';
+  }
+  function signed(x, digits) {
+    return (x > 0 ? '+' : x < 0 ? '−' : '') + DP.fmtNum(Math.abs(x), digits);
+  }
+  function row(label, value, cls) {
+    return '<li class="' + (cls || '') + '"><span class="k">' + label + '</span><span class="v">' + value + '</span></li>';
+  }
+  function setUnits(cur) {
+    var unit = cur === 'usd' ? '$' : '원';
+    DP.$all('.price-unit').forEach(function (el) { el.textContent = unit; });
+  }
+
+  function render() {
+    var cur = radio('currency', 'krw');
+    var mode = radio('addMode', 'qty');
+    qtyField.classList.toggle('hidden', mode !== 'qty');
+    amountField.classList.toggle('hidden', mode !== 'amount');
+    setUnits(cur);
+
+    var r = api.calc({
+      currency: cur,
+      avgPrice: DP.num(elAvg, 0),
+      qty: DP.num(elQty, 0),
+      currentPrice: DP.num(elCur, 0),
+      addMode: mode,
+      addPrice: DP.num(elAddPrice, 0),
+      addQty: DP.num(elAddQty, 0),
+      addAmount: DP.num(elAddAmount, 0),
+      targetPrice: DP.num(elTarget, 0)
+    });
+
+    var html = '';
+    html += '<span class="result-head">' + (cur === 'usd' ? '달러(USD)' : '원화(KRW)') + ' · ' + (mode === 'amount' ? '추가 투자금 기준' : '추가 수량 기준') + '</span>';
+    if (r.newQty <= 0 || r.totalCost <= 0) {
+      html += '<div class="result-label">보유·추가 매수 정보를 입력해 주세요</div><p class="result-sub">평단가와 수량을 넣으면 새 평균단가와 본전 도달 상승률을 계산합니다.</p>';
+      out.innerHTML = html;
+      return;
+    }
+
+    html += '<div class="result-label">새 평균단가</div>';
+    html += '<div class="result-value">' + fmtPrice(r.newAvg, cur) + '</div>';
+    html += '<p class="result-sub">' + fmtPrice(r.avgPrice, cur) + ' → ' + fmtPrice(r.newAvg, cur) + ' (' +
+      (r.avgDrop >= 0 ? '−' : '+') + fmtPrice(Math.abs(r.avgDrop), cur) + ', ' +
+      (r.avgDrop >= 0 ? '−' : '+') + DP.fmtNum(Math.abs(r.avgDropPct), 2) + '%) · 총 보유 ' + shares(r.newQty) + '</p>';
+
+    html += '<ul class="breakdown">';
+    html += row('기존 보유금액 (평단가 × 수량)', fmtAmount(r.oldCost, cur));
+    html += row('추가 매수금액 (' + fmtPrice(r.addPrice, cur) + ' × ' + shares(r.addQty) + ')', fmtAmount(r.addCost, cur));
+    html += row('총 매수금액', fmtAmount(r.totalCost, cur));
+    html += row('총 보유수량', shares(r.newQty));
+    html += row('새 평균단가', fmtPrice(r.newAvg, cur), 'best');
+    html += row('평단가 변화', (r.avgDrop >= 0 ? '−' : '+') + fmtPrice(Math.abs(r.avgDrop), cur) + ' (' + (r.avgDrop >= 0 ? '−' : '+') + DP.fmtNum(Math.abs(r.avgDropPct), 2) + '%)');
+    if (r.breakEvenRisePct === null) {
+      html += row('현재가 기준 본전 도달 상승률', '현재 주가를 입력하세요');
+    } else {
+      html += row('현재가 기준 본전 도달 상승률', signed(r.breakEvenRisePct, 2) + '% (' + fmtPrice(r.currentPrice, cur) + ' → ' + fmtPrice(r.newAvg, cur) + ')');
+    }
+    if (r.targetPrice > 0) {
+      html += row('목표 매도가', fmtPrice(r.targetPrice, cur));
+      html += row('목표가 도달 시 예상 수익금', (r.targetProfit >= 0 ? '+' : '−') + fmtAmount(Math.abs(r.targetProfit), cur), 'best');
+      html += row('목표가 수익률 (새 평단가 대비)', signed(r.targetReturnPct, 2) + '%');
+      if (r.targetRiseFromCurrentPct !== null) {
+        html += row('현재가 대비 목표가 상승률', signed(r.targetRiseFromCurrentPct, 2) + '%');
+      }
+    } else {
+      html += row('목표 매도가', '목표 매도가를 입력하면 예상 수익금이 표시됩니다');
+    }
+    html += '</ul>';
+    html += '<p class="result-note">수수료·거래세·양도소득세는 반영하지 않은 단순 평단가 계산입니다. 투자 판단과 책임은 투자자 본인에게 있습니다.</p>';
+    out.innerHTML = html;
+  }
+
+  form.addEventListener('input', render);
+  form.addEventListener('change', render);
+  render();
+})();
+</script>
+</body>
+</html>

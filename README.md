@@ -12,12 +12,15 @@
 
 ```
 websites/dailypick-calc/
-├── index.html            # 홈 (계산기 5종 카드, 주요 변경 요약)
+├── index.html            # 홈 (계산기 8종 카드, 주요 변경 요약)
 ├── kpass.html            # ① 모두의카드(K-패스) 교통비 환급 계산기
 ├── ev-subsidy.html       # ② 2027 전기차·테슬라 보조금 & 실구매가 계산기
 ├── capital-gains.html    # ③ 부동산 양도소득세 간편 계산기
 ├── loan-interest.html    # ④ 대출 이자 & 원리금 계산기
 ├── card-deduction.html   # ⑤ 연말정산 카드 소득공제 시뮬레이터
+├── stock-average.html    # ⑥ 주식 물타기(평단가) & 목표 수익률 계산기
+├── overseas-stock-tax.html # ⑦ 해외주식 양도소득세 계산기
+├── dividend-compound.html  # ⑧ 배당금·복리 투자 시뮬레이터
 ├── about.html            # 소개
 ├── privacy.html          # 개인정보처리방침 (쿠키·구글 애드센스 안내 포함)
 ├── contact.html          # 문의 (이메일)
@@ -33,10 +36,14 @@ websites/dailypick-calc/
 │       ├── calc-ev.js
 │       ├── calc-capital.js
 │       ├── calc-loan.js
-│       └── calc-card.js
+│       ├── calc-card.js
+│       ├── calc-stock-avg.js
+│       ├── calc-overseas-tax.js
+│       └── calc-dividend.js
 ├── tests/                # 로컬 검증용 (배포 대상 제외 — .gitignore 처리)
 │   ├── run-tests.js
-│   └── run-tests-quickjs.py
+│   ├── run-tests-quickjs.py
+│   └── run-browser-checks.py
 ├── .nojekyll
 └── .gitignore
 ```
@@ -53,7 +60,13 @@ python3 -m http.server 8000
 
 ```bash
 python3 tests/run-tests-quickjs.py
-# ALL PASSED: 148 passed, 0 failed
+# ALL PASSED: 250 passed, 0 failed
+
+# 브라우저 검증 (로컬 HTTP 서버 + Playwright, 캐시된 브라우저 라이브러리 사용)
+PLAYWRIGHT_BROWSERS_PATH="$PWD/../../.cache/ms-playwright" \
+LD_LIBRARY_PATH="$PWD/../../.cache/browserlibs/root/usr/lib/x86_64-linux-gnu:$PWD/../../.cache/browserlibs/root/lib/x86_64-linux-gnu" \
+python3 tests/run-browser-checks.py
+# ALL PASSED: 224 passed, 0 failed
 ```
 
 ## 배포 (GitHub Pages)
@@ -93,6 +106,9 @@ grep -rl "dailypick-lab2.github.io" . --exclude-dir=tests | xargs sed -i 's#http
 | 양도소득세 | 1주택 12억 이하 비과세, 초과분 안분, 장특공제 표1(연 2%·최대 30%)/표2(보유·거주 각 연 4%·최대 80%), 기본세율 6~45%, 단기 70/60%, 다주택 중과(2026.5.10~, 조정대상지역 +20%p/+30%p), 2027년 10년 거주·30억 이하 1주택 기본공제 2,500만 |
 | 대출 이자 | 원리금균등·원금균등·만기일시, 연 금리 ÷ 12 월 단리, 연차별 스케줄 |
 | 카드 소득공제 | 총급여 25% 문턱, 신용 15%·체크/현금 30%·전통시장 40%·대중교통 40%(2026년 사용분까지)·문화체육 30%, 기본한도 300만/250만 + 자녀 가산, 추가한도 300만/200만(2026) → 200만/100만(2027), 2027년 대중교통 40% 폐지 |
+| 주식 물타기 | 새 평단가 = (기존 평단가×수량 + 추가 매수금액) ÷ 총 보유수량, 추가 투자금÷단가로 수량 자동 계산, 본전 도달 상승률 = (새 평단가÷현재가−1)×100, 목표 매도가 수익금·수익률, 원화/달러 지원(수수료·세금 미반영) |
+| 해외주식 양도소득세 | 양도가−취득가−필요경비(또는 총 매도차익), 다른 종목 손실 차감(손익통산), 기본공제 250만 원, 양도소득세 20% + 지방소득세 2% = 22%, 다음 해 5월 신고 |
+| 배당금·복리 | 월 단위 복리(매월 초 적립), 연 배당률·성장률÷12, 배당소득세 15.4%(14%+1.4%) 반영 여부, 배당 재투자(복리)/현금 수령, 연차별 요약표, 기간 1~60년 |
 
 ## 주의
 
