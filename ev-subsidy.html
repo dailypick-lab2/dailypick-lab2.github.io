@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 전기차·테슬라 보조금 &amp; 실구매가 계산기 | 데일리픽 계산기</title>
+<meta name="description" content="차량 가격과 거주 지역을 선택하면 2026년 확정 기준과 2027년 예정 기준으로 국고·지자체 전기차 보조금, 개별소비세·취득세 감면, 최종 예상 실구매가를 계산합니다. 테슬라 모델Y·모델3, 아이오닉5, EV3 등 국비 프리셋 제공.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://dailypick-lab2.github.io/ev-subsidy.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="데일리픽 계산기">
+<meta property="og:title" content="2027 전기차·테슬라 보조금 &amp; 실구매가 계산기 — 국고+지자체+세제 감면">
+<meta property="og:description" content="2027년 예산 2조 1,403억·43만 대 확정. 가격 기준선 5,000만/8,000만 원 변화와 세제 감면 축소를 반영해 예상 실구매가를 계산합니다.">
+<meta property="og:url" content="https://dailypick-lab2.github.io/ev-subsidy.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<!-- 애드센스 코드: 승인 후 아래 주석을 풀고 ca-pub-XXXXXXXXXXXXXXXX를 본인 게시자 ID로 바꾸세요.
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "2027 전기차·테슬라 보조금 & 실구매가 계산기",
+      "url": "https://dailypick-lab2.github.io/ev-subsidy.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "description": "차량 가격·지역별 전기차 국고·지자체 보조금과 세제 감면을 반영해 최종 실구매가를 계산하는 무료 도구",
+      "publisher": { "@type": "Organization", "name": "데일리픽 연구소", "url": "https://dailypick-lab2.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://dailypick-lab2.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "전기차·테슬라 보조금 계산기", "item": "https://dailypick-lab2.github.io/ev-subsidy.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "2027년 전기차 보조금은 얼마로 확정됐나요?", "acceptedAnswer": { "@type": "Answer", "text": "2026년 12월 2일 국회에서 2027년 예산 2조 1,403억 원, 지원 물량 43만 대가 확정됐습니다(2026년 1조 6,114억 원·30만 대). 다만 차종별 국고보조금과 지자체 보조금은 2027년 1분기 보조금 업무처리지침 개정과 지자체 공고에서 정해집니다. 승용차 예산 편성 단가는 300만 원으로 유지됐습니다." } },
+        { "@type": "Question", "name": "2027년에 보조금이 줄어드는 차량은 어떤 차인가요?", "acceptedAnswer": { "@type": "Answer", "text": "2026년 지침이 예고한 2027년 가격 기준은 기본가격 5,000만 원 미만 100%, 5,000만 원 이상 8,000만 원 미만 50%, 8,000만 원 이상 0%입니다. 따라서 5,000만~5,300만 원 구간 차량은 전액에서 50%로, 8,000만~8,500만 원 구간 차량은 50%에서 0%로 내려갈 수 있습니다." } },
+        { "@type": "Question", "name": "테슬라 모델Y RWD는 2027년에도 보조금을 전액 받을 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "모델Y 프리미엄 RWD의 기본가격 4,999만 원은 예고된 전액 지원 기준(5,000만 원 미만)에 해당합니다. 기준이 그대로 확정되고 차값이 오르지 않으면 100% 구간이 유지됩니다. 다만 차종별 국비 금액은 2027년 지침에서 다시 정해지며, 가격이 5,000만 원에 닿으면 50% 구간으로 내려갑니다." } },
+        { "@type": "Question", "name": "2027년 전기차 취득세 감면 70만 원은 확정인가요?", "acceptedAnswer": { "@type": "Answer", "text": "확정되지 않았습니다. 2026년 12월 20일 기준 한도 70만 원, 2029년까지 연장하는 지방세특례제한법 개정안이 국회 심의 중입니다. 통과하면 70만 원이, 통과하지 못하면 2027년 등록분부터 감면이 없어 0원이 됩니다. 이 계산기에서 두 경우를 모두 계산해 볼 수 있습니다." } },
+        { "@type": "Question", "name": "계약일과 출고일 중 어느 날짜를 기준으로 혜택이 정해지나요?", "acceptedAnswer": { "@type": "Answer", "text": "개별소비세 감면은 제조장 또는 보세구역 반출일(수입차는 수입신고일), 취득세 감면은 인도일과 잔금지급일 중 빠른 날, 구매보조금은 지자체 선정 후 2개월 안의 출고·등록을 기준으로 합니다. 계약일은 기준이 아닙니다." } },
+        { "@type": "Question", "name": "계산기에 빠진 비용은 무엇인가요?", "acceptedAnswer": { "@type": "Answer", "text": "옵션, 탁송료, 번호판·등록 대행비, 지역채권(공채) 매입 비용, 보험료, 충전 설비 설치비는 포함하지 않았습니다. 지자체 보조금은 예산 소진 시 받지 못할 수 있고, 지자체마다 추가 지원 요건이 다릅니다." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">🧮</span><span>데일리픽 계산기</span></a>
+    <button class="nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-nav">☰</button>
+    <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+      <a href="kpass.html">교통비 환급</a>
+      <a href="ev-subsidy.html" aria-current="page">전기차 보조금</a>
+      <a href="capital-gains.html">양도소득세</a>
+      <a href="loan-interest.html">대출 이자</a>
+      <a href="card-deduction.html">카드 소득공제</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <div class="page-hero">
+      <span class="eyebrow">🚗 전기차·테슬라 보조금</span>
+      <h1>2027 전기차·테슬라 보조금 &amp; 실구매가 계산기</h1>
+      <p class="lead">차량 가격과 거주 지역을 입력하면 <strong>국고보조금 + 지자체보조금 + 세제 감면 + 취득세</strong>를 반영한 최종 예상 실구매가를 계산합니다. 2026년은 확정 기준, 2027년은 확정된 예산과 예고된 가격 기준선을 반영한 예상치이며, 아직 발표되지 않은 값은 그렇게 표시합니다.</p>
+      <p class="breadcrumb"><a href="index.html">홈</a> › 전기차·테슬라 보조금 계산기</p>
+    </div>
+
+    <section class="section" aria-label="계산기">
+      <div class="calc-grid">
+        <div class="card">
+          <h2 class="card-title">🧾 차량·지역 입력</h2>
+          <form id="ev-form" novalidate>
+            <div class="field">
+              <span class="label">적용 연도</span>
+              <div class="seg" role="radiogroup" aria-label="적용 연도">
+                <label><input type="radio" name="year" value="2026"><span>2026년 (확정)</span></label>
+                <label><input type="radio" name="year" value="2027" checked><span>2027년 (예정)</span></label>
+              </div>
+              <span class="hint">2027년은 예산(2조 1,403억 원·43만 대)만 확정된 상태로, 차종별 국비·지자체 보조금은 1분기 지침·공고에서 정해집니다.</span>
+            </div>
+
+            <div class="field">
+              <label for="model">차종 프리셋 <span class="badge gray">선택</span></label>
+              <select id="model" name="model"></select>
+              <span class="hint" id="modelNote">차종을 고르면 2026년 국고보조금이 자동으로 입력됩니다. 테슬라는 2026년 12월 표시 가격도 함께 채워집니다.</span>
+            </div>
+
+            <div class="row-2">
+              <div class="field">
+                <label for="price">차량 표시 가격 (옵션 제외)</label>
+                <div class="input-wrap">
+                  <input id="price" name="price" type="number" inputmode="numeric" min="0" step="10" value="4999" placeholder="예: 4999">
+                  <span class="unit">만 원</span>
+                </div>
+                <span class="hint">견적서의 차량 가격. 현대·기아 가격표의 '세제혜택 후' 가격을 넣는다면 개소세 감면이 이미 반영된 것입니다.</span>
+              </div>
+              <div class="field">
+                <label for="national">국고보조금 (2026년 기준)</label>
+                <div class="input-wrap">
+                  <input id="national" name="national" type="number" inputmode="numeric" min="0" step="1" value="170" placeholder="예: 170">
+                  <span class="unit">만 원</span>
+                </div>
+                <span class="hint">무공해차 통합누리집(ev.or.kr)의 차종별 2026년 국비. 모르면 프리셋을 고르세요.</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="region">거주 지역 (지자체 보조금)</label>
+              <select id="region" name="region"></select>
+              <span class="hint">지자체 보조금은 국비의 30% 이상으로 지역마다 다릅니다. 주민등록 주소지 기준이며, 2027년 지자체 공고는 아직 나오지 않았습니다.</span>
+            </div>
+
+            <div class="field">
+              <label for="ratio">지자체 보조금 비율 (국비 대비)</label>
+              <div class="input-wrap">
+                <input id="ratio" name="ratio" type="number" inputmode="decimal" min="0" step="1" value="30">
+                <span class="unit">%</span>
+              </div>
+              <span class="hint">지역을 고르면 2026년 기준 비율이 채워집니다. 내 지자체 공고 금액을 알면 직접 고쳐도 됩니다.</span>
+            </div>
+
+            <div class="row-2">
+              <div class="field">
+                <label for="extra">추가 지원 (2026년 기준)</label>
+                <select id="extra" name="extra"></select>
+                <span class="hint">청년·생애 첫 차, 차상위 이하, 다자녀 추가 지원은 국비 기준이며 2027년 세부 기준은 미발표입니다.</span>
+              </div>
+              <div class="field" id="acqScenarioField">
+                <label for="acqScenario">2027년 취득세 감면 <span class="badge amber">미확정</span></label>
+                <select id="acqScenario" name="acqScenario">
+                  <option value="cap70" selected>70만 원 (정부안·통과 가정)</option>
+                  <option value="none">0원 (미통과 시)</option>
+                </select>
+                <span class="hint">2026년은 140만 원 한도가 확정 적용됩니다.</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="check-row" for="tradeIn">
+                <input id="tradeIn" name="tradeIn" type="checkbox">
+                <span>3년 이상 보유한 내연차를 폐차·판매하고 교체합니다 (전환지원금)<small>2026년 기준 국고보조금의 20%, 최대 100만 원. 지자체 추가분은 제외했습니다.</small></span>
+              </label>
+            </div>
+          </form>
+        </div>
+
+        <div class="calc-result-col">
+          <div class="result-card" id="result" aria-live="polite"></div>
+          <div class="notice" id="yearNotice" style="margin-top:14px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="ad-slot" aria-label="광고">
+      <!-- 애드센스 광고 단위 코드를 여기에 붙여넣으세요. -->
+    </aside>
+
+    <article class="article">
+      <h2>2027 전기차·테슬라 보조금 계산기 사용법</h2>
+      <ol>
+        <li><strong>적용 연도</strong>를 고릅니다. 2026년은 확정된 보조금 지침 기준이고, 2027년은 예산만 확정된 상태에서 2026년 지침이 예고한 가격 기준선(5,000만 원·8,000만 원)과 세제 감면 한도 축소를 반영한 예상치입니다.</li>
+        <li><strong>차종 프리셋</strong>에서 차를 고르면 2026년 차종별 국고보조금이 채워집니다. 테슬라 모델Y·모델3는 2026년 12월 표시 가격도 자동 입력됩니다. 목록에 없는 차는 국고보조금과 가격을 직접 적으면 됩니다.</li>
+        <li><strong>거주 지역</strong>을 고르면 2026년 기준 지방비 비율이 자동으로 채워집니다. 지자체 보조금은 국비의 30% 이상이 의무이고, 지역 예산에 따라 30%(서울·광역시)부터 100%를 넘는 곳까지 차이가 큽니다.</li>
+        <li>결과 카드에서 <strong>국고보조금·지자체보조금·전환지원금·추가지원</strong>과 <strong>취득세(감면 후)</strong>를 차례로 빼고 더한 최종 예상 실구매가를 확인합니다.</li>
+      </ol>
+
+      <h2>2026년 확정 기준과 2027년 예정 기준 비교</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>항목</th><th>2026년 (확정)</th><th>2027년</th><th>상태</th></tr></thead>
+          <tbody>
+            <tr><td>전기차 보급 예산·물량</td><td>1조 6,114억 원 · 30만 대</td><td>2조 1,403억 원 · 43만 대</td><td>확정 (2026-12-02 국회)</td></tr>
+            <tr><td>승용 국고보조금 단가</td><td>예산 편성 단가 300만 원</td><td>300만 원 유지</td><td>정부안</td></tr>
+            <tr><td>국비 상한 (승용)</td><td>중·대형 최대 580만 원, 소형 530만 원</td><td>차종별 지침에서 재산정</td><td>미발표</td></tr>
+            <tr><td>100% 지원 기본가격</td><td>5,300만 원 미만</td><td>5,000만 원 미만</td><td>2026년 지침 예고</td></tr>
+            <tr><td>50% 지원 기본가격</td><td>5,300만~8,500만 원 미만</td><td>5,000만~8,000만 원 미만</td><td>2026년 지침 예고</td></tr>
+            <tr><td>보조금 0% 기본가격</td><td>8,500만 원 이상</td><td>8,000만 원 이상</td><td>2026년 지침 예고</td></tr>
+            <tr><td>개별소비세 감면 한도</td><td>최대 300만 원</td><td>최대 200만 원 (2028년 100만 원)</td><td>국회 통과 (공포 전)</td></tr>
+            <tr><td>취득세 감면 한도</td><td>최대 140만 원</td><td>정부안 70만 원 (2029년까지)</td><td>국회 심의 중 · 미확정</td></tr>
+            <tr><td>내연차 전환지원금</td><td>개인 (최대 100만 원)</td><td>택시·렌터카 등 운수사업자까지 확대</td><td>방침 발표 · 세부기준 미발표</td></tr>
+            <tr><td>지역별 보조금 차등</td><td>지자체별 지방비 차이</td><td>재생에너지·비수도권 지역계수 도입 검토</td><td>2027년 1분기 지침</td></tr>
+            <tr><td>배터리 구독(리스) 실증</td><td>없음</td><td>2027년 1월~2년, 국산 전기차 2,000대 한정</td><td>확정</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>2027년 예산은 늘었지만 한 대당 받는 돈이 무조건 늘어나는 것은 아닙니다. 승용차 300만 원은 예산을 편성할 때 쓰는 평균 단가이고, 실제 국비는 주행거리·에너지효율·배터리 안전성·사후관리 평가와 <strong>기본가격 구간</strong>을 합쳐 차종마다 따로 계산됩니다.</p>
+
+      <h3>기본가격 구간이 왜 중요한가요?</h3>
+      <p>가격 구간은 옵션을 뺀 <strong>인증사양별 기본가격</strong>으로 정합니다. 2026년에는 5,300만 원 미만이면 산출된 보조금의 100%, 5,300만~8,500만 원이면 50%, 8,500만 원 이상은 0%입니다. 2027년 예고 기준이 5,000만 원·8,000만 원으로 낮아지면, 5,000만~5,300만 원 사이에 걸친 트림은 보조금이 절반으로 줄어들 수 있습니다. 반대로 테슬라 모델Y 프리미엄 RWD(4,999만 원)처럼 기준선 아래에 있는 차는 100% 구간을 지킵니다.</p>
+      <div class="callout">
+        <strong>실구매가 계산 순서</strong><br>
+        최종 실구매가 = 차량 표시 가격 − (국고보조금 + 지자체보조금 + 전환지원금 + 추가지원) + 취득세(감면 후)<br>
+        취득세 = (차량 가격 ÷ 1.1) × 7% − 감면액(2026년 최대 140만 원 / 2027년 정부안 70만 원). 보조금을 받아도 취득세는 보조금을 빼기 전 가격으로 계산합니다.
+      </div>
+
+      <h2>세제 감면은 왜 실구매가에서 다시 빼지 않나요?</h2>
+      <p>전기차에는 개별소비세(감면 한도 2026년 300만 원 → 2027년 200만 원), 그에 딸린 교육세(개소세의 30%)와 부가가치세(개소세+교육세의 10%), 그리고 취득세(2026년 140만 원 → 2027년 정부안 70만 원) 감면이 있습니다. 이 가운데 <strong>개별소비세·교육세·부가세 감면은 통상 제조사 표시 가격에 이미 반영</strong>되어 있습니다. 그래서 이 계산기는 개소세 관련 감면을 "참고 혜택"으로만 보여 주고, 표시 가격에서 한 번 더 빼지 않습니다. 취득세는 차량 가격과 별도로 등록할 때 내는 세금이므로 감면 후 실납부액을 실구매가에 더합니다.</p>
+      <p class="small">2027년 개소세 감면 한도(200만 원)는 2026년 12월 2일 국회를 통과했고(공포 전), 예산 편성 단가 300만 원 기준으로 2026년 7월부터 승용차 개별소비세율은 5%입니다. 차량 가격이 낮으면 원래 낼 개소세 자체가 한도보다 작아 감면 축소 영향이 거의 없습니다.</p>
+
+      <h2>2026년 말에 살까, 2027년을 기다릴까</h2>
+      <ul>
+        <li><strong>기준 날짜가 제각각입니다.</strong> 개별소비세는 공장(수입차는 보세구역)에서 나온 <strong>반출일</strong>, 취득세는 <strong>인도일·잔금일 중 빠른 날</strong>, 구매보조금은 지자체 선정 후 2개월 안의 출고·등록입니다. 계약일만 보고 판단하면 어느 쪽도 맞지 않을 수 있습니다.</li>
+        <li><strong>2026년 지자체 보조금은 사실상 소진됐습니다.</strong> 서울·수원·화성 등 대부분 지역의 2026년 승용 접수가 마감돼 12월 현재 보조금 없이 사는 경우가 많습니다. 2027년 예산은 물량이 43만 대로 늘었으니 새 공고를 기다리는 편이 나을 수 있습니다.</li>
+        <li><strong>가격이 바뀌는 차와 그렇지 않은 차를 구분하세요.</strong> 4,999만 원 모델Y RWD는 2027년 예고 기준으로도 전액 구간입니다. 반면 5,000만 원을 조금 넘는 트림은 2027년에 50% 구간으로 내려가고, 7,000만 원대 차는 개소세 감면 한도 축소로 세금이 늘어날 수 있습니다.</li>
+        <li><strong>취득세 감면의 향방을 지켜보세요.</strong> 2027년 취득세 감면은 국회 심의 중인 정부안(70만 원)에 달려 있어, 법안이 통과하지 않으면 2026년 140만 원 대비 140만 원을 더 내게 됩니다.</li>
+      </ul>
+
+      <h2>자주 묻는 질문</h2>
+      <div class="faq">
+        <details>
+          <summary>2027년 전기차 보조금은 얼마로 확정됐나요?</summary>
+          <div class="a"><p>2026년 12월 2일 국회에서 2027년 예산 2조 1,403억 원, 지원 물량 43만 대가 확정됐습니다(2026년 1조 6,114억 원·30만 대). 다만 차종별 국고보조금과 지자체 보조금은 2027년 1분기 보조금 업무처리지침 개정과 지자체 공고에서 정해집니다. 승용차 예산 편성 단가는 300만 원으로 유지됐습니다.</p></div>
+        </details>
+        <details>
+          <summary>2027년에 보조금이 줄어드는 차량은 어떤 차인가요?</summary>
+          <div class="a"><p>2026년 지침이 예고한 2027년 가격 기준은 기본가격 5,000만 원 미만 100%, 5,000만 원 이상 8,000만 원 미만 50%, 8,000만 원 이상 0%입니다. 따라서 5,000만~5,300만 원 구간 차량은 전액에서 50%로, 8,000만~8,500만 원 구간 차량은 50%에서 0%로 내려갈 수 있습니다.</p></div>
+        </details>
+        <details>
+          <summary>테슬라 모델Y RWD는 2027년에도 보조금을 전액 받을 수 있나요?</summary>
+          <div class="a"><p>모델Y 프리미엄 RWD의 기본가격 4,999만 원은 예고된 전액 지원 기준(5,000만 원 미만)에 해당합니다. 기준이 그대로 확정되고 차값이 오르지 않으면 100% 구간이 유지됩니다. 다만 차종별 국비 금액은 2027년 지침에서 다시 정해지며, 가격이 5,000만 원에 닿으면 50% 구간으로 내려갑니다.</p></div>
+        </details>
+        <details>
+          <summary>2027년 전기차 취득세 감면 70만 원은 확정인가요?</summary>
+          <div class="a"><p>확정되지 않았습니다. 2026년 12월 20일 기준 한도 70만 원, 2029년까지 연장하는 지방세특례제한법 개정안이 국회 심의 중입니다. 통과하면 70만 원이, 통과하지 못하면 2027년 등록분부터 감면이 없어 0원이 됩니다. 이 계산기에서 두 경우를 모두 계산해 볼 수 있습니다.</p></div>
+        </details>
+        <details>
+          <summary>계약일과 출고일 중 어느 날짜를 기준으로 혜택이 정해지나요?</summary>
+          <div class="a"><p>개별소비세 감면은 제조장 또는 보세구역 반출일(수입차는 수입신고일), 취득세 감면은 인도일과 잔금지급일 중 빠른 날, 구매보조금은 지자체 선정 후 2개월 안의 출고·등록을 기준으로 합니다. 계약일은 기준이 아닙니다.</p></div>
+        </details>
+        <details>
+          <summary>계산기에 빠진 비용은 무엇인가요?</summary>
+          <div class="a"><p>옵션, 탁송료, 번호판·등록 대행비, 지역채권(공채) 매입 비용, 보험료, 충전 설비 설치비는 포함하지 않았습니다. 지자체 보조금은 예산 소진 시 받지 못할 수 있고, 지자체마다 추가 지원 요건이 다릅니다.</p></div>
+        </details>
+      </div>
+
+      <div class="sources">
+        <strong>자료 출처 및 기준일</strong>
+        <ul>
+          <li>기후에너지환경부 「2026년 전기자동차 보급사업 보조금 업무처리지침」(2026-06-23 개정) 및 무공해차 통합누리집(ev.or.kr) 차종별 국고보조금 (2026-12-20 조회)</li>
+          <li>기후에너지환경부 2027년 예산안(2026-09-01), 국토교통부·관계부처 합동 「전기차 산업 경쟁력 강화방안」(2026-12-02), 2027년 예산 국회 의결(2026-12-02)</li>
+          <li>조세특례제한법 일부개정법률안(대안, 의안 2223419, 2026-12-02 국회 통과) — 전기차 개별소비세 감면 한도</li>
+          <li>행정안전부 2026년 지방세제 개편안 — 전기차 취득세 감면 한도(정부안, 국회 심의 중)</li>
+          <li>테슬라코리아 주문 화면 가격(2026-12), 지자체별 2026년 전기차 보조금 공고(서울·수원·화성 등)</li>
+        </ul>
+        이 계산기는 참고용이며, 실제 보조금·세금은 차종별 2027년 지침, 지자체 공고, 차량 반출일·취득일, 개인 자격에 따라 달라집니다.
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-links">
+      <a href="about.html">소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="contact.html">문의</a>
+    </div>
+    <p>데일리픽 계산기는 입력한 값을 서버로 전송하지 않고 브라우저에서만 계산합니다. 계산 결과는 참고용이며 법적·재무적 조언이 아닙니다.</p>
+    <p>© 2026–2027 데일리픽 연구소 · dailypick_lab1@naver.com</p>
+  </div>
+</footer>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/calc-ev.js"></script>
+<script>
+(function () {
+  'use strict';
+  var api = window.DailyPick.ev;
+  var $ = window.DP.$;
+  var form = $('#ev-form');
+  var elModel = $('#model'), elPrice = $('#price'), elNational = $('#national'), elRegion = $('#region'), elRatio = $('#ratio');
+  var elExtra = $('#extra'), elTrade = $('#tradeIn'), elAcq = $('#acqScenario'), elAcqField = $('#acqScenarioField');
+  var elModelNote = $('#modelNote'), out = $('#result'), yearNotice = $('#yearNotice');
+
+  // 차종 프리셋
+  var head = document.createElement('option');
+  head.value = ''; head.textContent = '직접 입력 (차량 가격·국고보조금 직접 입력)';
+  elModel.appendChild(head);
+  var brands = {};
+  api.MODELS.forEach(function (m) { (brands[m.brand] = brands[m.brand] || []).push(m); });
+  Object.keys(brands).forEach(function (brand) {
+    var og = document.createElement('optgroup'); og.label = brand;
+    brands[brand].forEach(function (m) {
+      var o = document.createElement('option');
+      o.value = m.id;
+      o.textContent = m.name + ' · 국비 ' + m.national + '만 원' + (m.price ? ' · ' + m.price.toLocaleString('ko-KR') + '만 원' : '');
+      og.appendChild(o);
+    });
+    elModel.appendChild(og);
+  });
+  elModel.value = 'tesla_y_rwd';
+
+  // 지역
+  api.REGIONS.forEach(function (r) {
+    var o = document.createElement('option');
+    o.value = r.id; o.textContent = r.label;
+    if (r.id === 'seoul') o.selected = true;
+    elRegion.appendChild(o);
+  });
+
+  // 추가 지원
+  Object.keys(api.EXTRAS).forEach(function (k) {
+    var o = document.createElement('option');
+    o.value = k; o.textContent = api.EXTRAS[k].label;
+    elExtra.appendChild(o);
+  });
+
+  function mw(x) { return (Math.round(x * 10) / 10).toLocaleString('ko-KR') + '만 원'; }
+  function mwInt(x) { return Math.round(x).toLocaleString('ko-KR') + '만 원'; }
+  function row(label, value, cls) {
+    return '<li class="' + (cls || '') + '"><span class="k">' + label + '</span><span class="v">' + value + '</span></li>';
+  }
+  function currentYear() {
+    var c = document.querySelector('input[name="year"]:checked');
+    return c ? Number(c.value) : 2027;
+  }
+
+  function applyModel() {
+    var id = elModel.value;
+    var m = null;
+    for (var i = 0; i < api.MODELS.length; i++) if (api.MODELS[i].id === id) m = api.MODELS[i];
+    if (!m) {
+      elModelNote.textContent = '차종별 국고보조금(2026년 기준)과 차량 가격을 직접 입력하세요.';
+      return;
+    }
+    elNational.value = m.national;
+    if (m.price != null) elPrice.value = m.price;
+    else { elPrice.value = ''; elPrice.placeholder = '견적서의 차량 가격(만 원)'; }
+    elModelNote.textContent = m.brand + ' ' + m.name + ' — ' + m.note + ' · 2026년 국고보조금 ' + m.national + '만 원';
+  }
+
+  function applyRegion() {
+    var id = elRegion.value;
+    var r = null;
+    for (var i = 0; i < api.REGIONS.length; i++) if (api.REGIONS[i].id === id) r = api.REGIONS[i];
+    if (r && r.ratio != null) elRatio.value = Math.round(r.ratio * 1000) / 10;
+    if (r && r.id === 'none') elRatio.value = 0;
+  }
+
+  function render() {
+    var year = currentYear();
+    var price = window.DP.num(elPrice, 0);
+    var nationalBase = window.DP.num(elNational, 0);
+    var ratioPct = window.DP.num(elRatio, 0);
+
+    elAcqField.classList.toggle('hidden', year !== 2027);
+
+    if (price <= 0) {
+      out.innerHTML = '<span class="result-head">' + (year === 2027 ? '2027년 · 예정' : '2026년 · 확정') + '</span>' +
+        '<div class="result-label">차량 가격을 입력해 주세요</div>' +
+        '<p class="result-sub">국내 브랜드는 프리셋에 가격이 없으므로 견적서의 차량 가격(옵션 제외, 만 원)을 직접 입력해야 실구매가를 계산할 수 있습니다.</p>';
+      yearNotice.innerHTML = year === 2027
+        ? '<strong>2027년은 예상치입니다.</strong> 예산 2조 1,403억 원·43만 대만 확정됐고 차종별 국비·지자체 보조금은 1분기 지침과 공고에서 정해집니다.'
+        : '<strong>2026년 확정 기준입니다.</strong> 2026년 지자체 보조금은 대부분 지역에서 마감됐을 수 있습니다.';
+      return;
+    }
+
+    var res = api.calc({
+      year: year,
+      price: price,
+      national: nationalBase,
+      regionRatio: ratioPct / 100,
+      tradeIn: elTrade.checked,
+      extra: elExtra.value,
+      acqScenario: elAcq.value
+    });
+
+    var html = '';
+    html += '<span class="result-head">' + res.yearLabel + '</span>';
+    html += '<div class="result-label">최종 예상 실구매가 (취득세 포함)</div>';
+    html += '<div class="result-value">' + mwInt(res.finalPrice) + '</div>';
+    html += '<p class="result-sub">차량가 ' + mwInt(res.price) + ' − 보조금 ' + mwInt(res.totalSubsidy) + ' + 취득세 ' + mwInt(res.acqPay) + '</p>';
+    if (res.noSubsidy) {
+      html += '<p class="result-sub" style="color:#b45309;font-weight:700;">기본가격이 ' + (year === 2027 ? '8,000만 원(예고)' : '8,500만 원') + ' 이상이라 구매보조금은 0원입니다.</p>';
+    }
+    html += '<ul class="breakdown">';
+    html += row('차량 표시 가격', mw(res.price));
+    html += row('국고보조금' + (year === 2027 ? ' (예상)' : ''), '− ' + mw(res.national), res.national > 0 ? '' : '');
+    html += row('지자체보조금 (' + window.DP.fmtNum(ratioPct, 1) + '%)', '− ' + mw(res.local));
+    if (res.tradeInSubsidy > 0) html += row('전환지원금 (국비분)', '− ' + mw(res.tradeInSubsidy));
+    if (res.extraSubsidy > 0) html += row('추가 지원 (' + res.extraLabel + ')', '− ' + mw(res.extraSubsidy));
+    html += row('취득세 (감면 후 실납부)', '+ ' + mw(res.acqPay));
+    html += row('최종 예상 실구매가', mwInt(res.finalPrice), 'total');
+    html += '</ul>';
+
+    html += '<h3 style="font-size:.98rem;margin:20px 0 0;">세제 혜택 (참고)</h3>';
+    html += '<ul class="breakdown">';
+    html += row('개별소비세 감면 (한도 ' + res.exciseCap + '만 원)', mw(res.tax.exciseSave));
+    html += row('교육세 감면', mw(res.tax.eduSave));
+    html += row('부가가치세 감면', mw(res.tax.vatSave));
+    html += row('취득세 감면 (한도 ' + res.tax.acqCap + '만 원)', mw(res.tax.acqSave));
+    html += row('세제 혜택 합계', mw(res.tax.totalSave), 'total');
+    html += '</ul>';
+    html += '<p class="result-note">개별소비세·교육세·부가가치세 감면은 통상 제조사 표시 가격에 이미 반영되어 있어 실구매가에서 다시 빼지 않았습니다. 취득세는 별도로 납부하므로 감면 후 금액을 더했습니다. 옵션·탁송료·등록 대행비·공채 매입비·보험료는 제외했습니다.</p>';
+    out.innerHTML = html;
+
+    if (year === 2027) {
+      yearNotice.innerHTML = '<strong>2027년은 예상치입니다.</strong> 예산 2조 1,403억 원·43만 대와 개소세 감면 200만 원(국회 통과)만 확정됐습니다. 국비는 2026년 확정액에 가격 기준선(5,000만/8,000만 원) 변화만 반영했고, 차종별 국비·지자체 보조금·지역계수는 1분기 지침과 지자체 공고에서 확정됩니다. 취득세 감면 70만 원은 정부안(국회 심의 중)입니다.';
+    } else {
+      yearNotice.innerHTML = '<strong>2026년 확정 기준입니다.</strong> 국고보조금은 무공해차 통합누리집의 2026년 차종별 국비(가격계수 반영 후)이고, 지자체 보조금은 2026년 12월 공고 기준 비율로 계산한 참고치입니다. 지자체 예산이 소진되면 지방비는 받지 못할 수 있습니다.';
+    }
+  }
+
+  elModel.addEventListener('change', function () { applyModel(); render(); });
+  elRegion.addEventListener('change', function () { applyRegion(); render(); });
+  form.addEventListener('input', function (e) {
+    if (e.target === elModel || e.target === elRegion) return;
+    render();
+  });
+  form.addEventListener('change', function (e) {
+    if (e.target === elModel || e.target === elRegion) return;
+    render();
+  });
+
+  applyModel();
+  applyRegion();
+  render();
+})();
+</script>
+</body>
+</html>

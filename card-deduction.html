@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>연말정산 카드 소득공제 시뮬레이터 (2026·2027) | 데일리픽 계산기</title>
+<meta name="description" content="총급여와 신용카드·체크카드·대중교통·전통시장·문화체육 사용액을 입력하면 2026년 귀속 연말정산 기준 예상 카드 소득공제액과 절세액을 계산합니다. 2027년 개정 기준(대중교통 40% 폐지, 신용 15%·체크 30%)과도 바로 비교해 보세요.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://dailypick-lab2.github.io/card-deduction.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="데일리픽 계산기">
+<meta property="og:title" content="연말정산 카드 소득공제 시뮬레이터 — 2026년 vs 2027년 개정 비교">
+<meta property="og:description" content="총급여 25% 문턱, 신용 15%·체크 30%·전통시장·대중교통 40%, 추가공제 한도, 자녀 가산까지 반영한 카드 소득공제 계산기.">
+<meta property="og:url" content="https://dailypick-lab2.github.io/card-deduction.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<!-- 애드센스 코드: 승인 후 아래 주석을 풀고 ca-pub-XXXXXXXXXXXXXXXX를 본인 게시자 ID로 바꾸세요.
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "연말정산 카드 소득공제 시뮬레이터",
+      "url": "https://dailypick-lab2.github.io/card-deduction.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "description": "총급여와 카드 사용액을 입력해 신용카드 등 소득공제액과 예상 절세액을 계산하는 무료 도구",
+      "publisher": { "@type": "Organization", "name": "데일리픽 연구소", "url": "https://dailypick-lab2.github.io/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://dailypick-lab2.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "카드 소득공제 시뮬레이터", "item": "https://dailypick-lab2.github.io/card-deduction.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "카드 소득공제는 세금을 얼마나 돌려주나요?", "acceptedAnswer": { "@type": "Answer", "text": "소득공제는 세금을 그대로 돌려주는 것이 아니라 과세표준을 줄여 주는 제도입니다. 예상 절세액은 소득공제액에 내 한계세율을 곱해서 계산합니다. 예를 들어 소득공제액이 300만 원이고 한계세율이 15%라면 소득세 약 45만 원, 지방소득세를 포함하면 약 49만 5,000원을 아낄 수 있습니다." } },
+        { "@type": "Question", "name": "총급여 25% 문턱은 어떻게 채우나요?", "acceptedAnswer": { "@type": "Answer", "text": "신용카드·체크카드·선불카드·현금영수증 사용액을 모두 합해 연간 총급여의 25%를 넘어야 초과분부터 공제가 시작됩니다. 문턱까지는 공제율이 낮은 신용카드(15%)로 채우고, 문턱을 넘는 금액부터는 체크카드·현금영수증(30%)을 쓰는 것이 유리합니다." } },
+        { "@type": "Question", "name": "2027년부터 대중교통 40% 소득공제가 없어지나요?", "acceptedAnswer": { "@type": "Answer", "text": "네. 2026년 12월 2일 국회를 통과한 조세특례제한법 개정에 따라 2027년 1월 1일 이후 사용분부터 대중교통 40% 우대가 폐지되어 신용카드 15%, 체크카드·현금영수증 30%로 계산됩니다. 2026년 12월 31일까지 사용한 교통비는 2027년 1~2월 연말정산에서 종전처럼 40%가 적용됩니다." } },
+        { "@type": "Question", "name": "문화체육 30% 공제는 누가 받을 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "2026년 사용분은 총급여 7,000만 원 이하 근로자만 도서·신문·공연·영화·박물관·미술관·수영장·체력단련장 사용액에 30% 공제를 받을 수 있습니다. 2027년 사용분부터는 총급여 제한이 폐지되어 7,000만 원을 넘는 근로자도 받을 수 있습니다." } },
+        { "@type": "Question", "name": "자녀가 있으면 공제 한도가 늘어나나요?", "acceptedAnswer": { "@type": "Answer", "text": "네. 2026년 사용분부터 기본공제 한도가 자녀 수에 따라 늘어납니다. 총급여 7,000만 원 이하는 자녀 1명 350만 원, 2명 이상 400만 원이고, 7,000만 원 초과는 자녀 1명 275만 원, 2명 이상 300만 원입니다." } },
+        { "@type": "Question", "name": "2027년 추가공제 한도는 어떻게 되나요?", "acceptedAnswer": { "@type": "Answer", "text": "2027년 사용분부터 추가공제 대상에서 대중교통이 빠지고 전통시장·문화체육만 남습니다. 추가공제 한도는 총급여 7,000만 원 이하 200만 원, 7,000만 원 초과 100만 원으로 2026년보다 100만 원씩 줄어듭니다." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">🧮</span><span>데일리픽 계산기</span></a>
+    <button class="nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-nav">☰</button>
+    <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+      <a href="kpass.html">교통비 환급</a>
+      <a href="ev-subsidy.html">전기차 보조금</a>
+      <a href="capital-gains.html">양도소득세</a>
+      <a href="loan-interest.html">대출 이자</a>
+      <a href="card-deduction.html" aria-current="page">카드 소득공제</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <div class="page-hero">
+      <span class="eyebrow">💳 연말정산</span>
+      <h1>연말정산 카드 소득공제 시뮬레이터</h1>
+      <p class="lead">총급여와 신용카드·체크카드·대중교통·전통시장·문화체육 사용액을 입력하면 <strong>총급여 25% 문턱 → 공제율별 공제액 → 기본한도 → 추가공제</strong> 순서로 계산해 예상 카드 소득공제액과 절세액을 보여 줍니다. 2026년 사용분(2027년 1~2월 연말정산)과 2027년 개정 기준을 나란히 비교해 보세요.</p>
+      <p class="breadcrumb"><a href="index.html">홈</a> › 연말정산 카드 소득공제 시뮬레이터</p>
+    </div>
+
+    <section class="section" aria-label="계산기">
+      <div class="calc-grid">
+        <div class="card">
+          <h2 class="card-title">🧾 사용액 입력</h2>
+          <form id="card-form" novalidate>
+            <div class="field">
+              <span class="label">기준 연도 (사용한 해)</span>
+              <div class="seg" role="radiogroup" aria-label="기준 연도">
+                <label><input type="radio" name="year" value="2026" checked><span>2026년 사용분</span></label>
+                <label><input type="radio" name="year" value="2027"><span>2027년 사용분</span></label>
+              </div>
+              <span class="hint">2026년 사용분은 2027년 1~2월 연말정산에, 2027년 사용분은 2028년 초 연말정산에 반영됩니다.</span>
+            </div>
+
+            <div class="field">
+              <label for="salary">총급여액</label>
+              <div class="input-wrap">
+                <input id="salary" type="number" inputmode="numeric" min="0" step="100" value="6000">
+                <span class="unit">만 원</span>
+              </div>
+              <span class="hint">예: 6,000만 원 = 6000. 최저사용금액은 총급여의 25%입니다.</span>
+            </div>
+
+            <div class="row-2">
+              <div class="field">
+                <label for="credit">신용카드 사용액</label>
+                <div class="input-wrap">
+                  <input id="credit" type="number" inputmode="numeric" min="0" step="10" value="2000">
+                  <span class="unit">만 원</span>
+                </div>
+                <span class="hint">대중교통·전통시장·문화체육 제외</span>
+              </div>
+              <div class="field">
+                <label for="check">체크·선불·현금영수증</label>
+                <div class="input-wrap">
+                  <input id="check" type="number" inputmode="numeric" min="0" step="10" value="1000">
+                  <span class="unit">만 원</span>
+                </div>
+                <span class="hint">대중교통·전통시장·문화체육 제외</span>
+              </div>
+            </div>
+
+            <div class="row-2">
+              <div class="field">
+                <label for="transit">대중교통 사용액</label>
+                <div class="input-wrap">
+                  <input id="transit" type="number" inputmode="numeric" min="0" step="10" value="200">
+                  <span class="unit">만 원</span>
+                </div>
+                <span class="hint">버스·지하철·철도 (택시·항공 제외)</span>
+              </div>
+              <div class="field">
+                <label for="transitPay">대중교통 결제수단</label>
+                <select id="transitPay">
+                  <option value="credit" selected>신용카드</option>
+                  <option value="check">체크카드·현금영수증</option>
+                </select>
+                <span class="hint">2027년 사용분부터 공제율에 적용</span>
+              </div>
+            </div>
+
+            <div class="row-2">
+              <div class="field">
+                <label for="market">전통시장 사용액 <span class="badge gray">선택</span></label>
+                <div class="input-wrap">
+                  <input id="market" type="number" inputmode="numeric" min="0" step="10" value="100">
+                  <span class="unit">만 원</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="culture">문화체육 사용액 <span class="badge gray">선택</span></label>
+                <div class="input-wrap">
+                  <input id="culture" type="number" inputmode="numeric" min="0" step="10" value="100">
+                  <span class="unit">만 원</span>
+                </div>
+                <span class="hint">도서·공연·영화·수영장·헬스장 등</span>
+              </div>
+            </div>
+
+            <div class="row-2">
+              <div class="field">
+                <label for="children">부양자녀 수</label>
+                <select id="children">
+                  <option value="0" selected>없음</option>
+                  <option value="1">1명</option>
+                  <option value="2">2명 이상</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="rate">예상 한계세율</label>
+                <select id="rate">
+                  <option value="0.06">6% (과세표준 1,400만 이하)</option>
+                  <option value="0.15" selected>15% (5,000만 이하·대표값)</option>
+                  <option value="0.24">24% (8,800만 이하)</option>
+                  <option value="0.35">35% (1.5억 이하)</option>
+                  <option value="0.38">38% (3억 이하)</option>
+                  <option value="0.40">40% (5억 이하)</option>
+                  <option value="0.42">42% (10억 이하)</option>
+                  <option value="0.45">45% (10억 초과)</option>
+                </select>
+                <span class="hint">절세액 추정용</span>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="calc-result-col">
+          <div class="result-card" id="result" aria-live="polite"></div>
+          <div class="notice" id="yearNotice" style="margin-top:14px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="ad-slot" aria-label="광고">
+      <!-- 애드센스 광고 단위 코드를 여기에 붙여넣으세요. -->
+    </aside>
+
+    <article class="article">
+      <h2>카드 소득공제 시뮬레이터 사용법</h2>
+      <ol>
+        <li><strong>기준 연도</strong>를 고릅니다. 2026년에 쓴 금액을 2027년 1~2월 연말정산에 반영하려면 '2026년 사용분'을, 2027년에 쓸 금액을 미리 계산하려면 '2027년 사용분'을 고르세요.</li>
+        <li><strong>총급여액</strong>과 결제수단별 연간 사용액을 입력합니다. 신용카드·체크카드 입력란에는 대중교통·전통시장·문화체육 사용액을 빼고 적어야 중복 계산이 없습니다.</li>
+        <li><strong>대중교통 결제수단</strong>을 고르면 2027년 기준에서 신용카드 15% 또는 체크카드·현금영수증 30%가 적용됩니다. 2026년 사용분은 결제수단과 관계없이 40%입니다.</li>
+        <li>결과 카드에서 문턱(총급여 25%) 통과 여부, 기본공제·추가공제 내역과 예상 절세액을 확인합니다. 결과가 0원이면 문턱까지 남은 금액이 얼마인지 알려 줍니다.</li>
+      </ol>
+
+      <h2>2026년 귀속 vs 2027년 개정 — 달라지는 점</h2>
+      <p>2026년 12월 2일 국회 본회의를 통과한 조세특례제한법 개정(의안 2223419)은 <strong>2027년 1월 1일 이후 사용분</strong>부터 적용됩니다. 2027년 1~2월에 하는 연말정산(2026년 귀속)은 종전 규정 그대로입니다.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>구분</th><th>2026년 사용분 (현행)</th><th>2027년 사용분 (개정)</th></tr></thead>
+          <tbody>
+            <tr><td>신용카드</td><td>15%</td><td>15%</td></tr>
+            <tr><td>체크·선불카드·현금영수증</td><td>30%</td><td>30%</td></tr>
+            <tr><td>전통시장</td><td>40%</td><td>40%</td></tr>
+            <tr><td>대중교통</td><td>결제수단 무관 40% (추가공제 대상)</td><td><strong>우대 폐지</strong> → 신용 15% · 체크·현금영수증 30% (추가공제 제외)</td></tr>
+            <tr><td>문화체육 (도서·공연·영화·수영장·헬스장 등)</td><td>30% (총급여 7,000만 원 이하만)</td><td>30% (총급여 제한 폐지)</td></tr>
+            <tr><td>최저사용금액 문턱</td><td>총급여의 25%</td><td>총급여의 25% (동일)</td></tr>
+            <tr><td>기본공제 한도</td><td>7,000만 원 이하 300만 원 / 초과 250만 원 + 자녀 가산</td><td>동일</td></tr>
+            <tr><td>추가공제 한도</td><td>7,000만 원 이하 300만 원 / 초과 200만 원</td><td>7,000만 원 이하 200만 원 / 초과 100만 원</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>공제 한도와 자녀 가산</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>총급여</th><th class="num">기본 한도 (자녀 없음)</th><th class="num">자녀 1명</th><th class="num">자녀 2명 이상</th><th class="num">추가공제 한도 (2026 / 2027)</th></tr></thead>
+          <tbody>
+            <tr><td>7,000만 원 이하</td><td class="num">300만 원</td><td class="num">350만 원</td><td class="num">400만 원</td><td class="num">300만 / 200만 원</td></tr>
+            <tr><td>7,000만 원 초과</td><td class="num">250만 원</td><td class="num">275만 원</td><td class="num">300만 원</td><td class="num">200만 / 100만 원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">자녀 가산은 2025년 12월 23일 개정으로 2026년 사용분부터 적용됩니다. '자녀 등'은 소득금액 100만 원 이하(근로소득만 있으면 총급여 500만 원 이하), 20세 이하(장애인은 나이 제한 없음)이고 다른 거주자의 기본공제를 받지 않는 직계비속 등입니다.</p>
+
+      <h2>계산 순서와 사례</h2>
+      <div class="callout">
+        ① 연간 신용카드 등 사용액 합계가 <strong>총급여의 25%</strong>를 넘는지 확인 → 넘는 부분만 공제 대상<br>
+        ② 결제수단·업종별 공제율을 곱한 금액의 합계를 구합니다: 신용 15%, 체크·현금영수증 30%, 문화체육 30%, 전통시장 40%, 대중교통 40%<br>
+        ③ 최저사용금액(총급여 25%) × 공제율을 빼는데, 공제율이 낮은 순서(신용 → 체크 → 전통시장·대중교통)로 문턱을 채웁니다<br>
+        ④ 남은 금액을 기본한도 안에서 기본공제하고, 기본한도를 넘는 부분은 전통시장·대중교통·문화체육 공제액과 추가한도 중 작은 금액을 추가공제합니다
+      </div>
+      <p><strong>예시:</strong> 총급여 6,000만 원(문턱 1,500만 원), 신용카드 2,000만 원, 체크카드 1,000만 원, 대중교통 200만 원(신용카드 결제), 전통시장 100만 원, 문화체육 100만 원이면 공제 대상 사용액 합계는 3,400만 원입니다.</p>
+      <ul>
+        <li><strong>2026년 사용분:</strong> 공제율 합계 750만 원 − 문턱 차감 225만 원 = 525만 원. 기본한도 300만 원을 채우고, 기본한도를 넘는 225만 원 중 추가공제 대상(전통시장 40 + 대중교통 80 + 문화체육 30 = 150만 원)을 한도까지 얹어 <strong>총 소득공제 450만 원</strong>입니다. 한계세율 15% 기준 절세액은 약 74만 원(지방소득세 포함)입니다.</li>
+        <li><strong>2027년 사용분:</strong> 같은 지출이라면 대중교통 200만 원이 신용카드 15%로 바뀌어 공제율 합계 700만 원, 문턱 차감 225만 원 → 475만 원. 기본 300만 원 + 추가 70만 원(전통시장 40 + 문화체육 30)으로 <strong>총 소득공제 370만 원</strong>으로 줄어듭니다.</li>
+      </ul>
+
+      <h2>절세 팁</h2>
+      <ul>
+        <li><strong>문턱까지는 신용카드, 넘는 금액부터 체크카드.</strong> 문턱 금액은 어차피 공제율이 가장 낮은 신용카드 15%로 차감되므로, 총급여의 25%까지는 평소 쓸 카드(신용카드)로 채우고 초과분은 체크카드·현금영수증(30%)을 쓰는 것이 유리합니다.</li>
+        <li><strong>2027년부터는 교통비를 체크카드로.</strong> 대중교통 40% 우대가 사라지므로 2027년 사용분부터는 체크카드·현금영수증으로 교통비를 내야 30%를 받습니다. 모두의카드(K-패스) 환급과 함께 챙길 수 있습니다.</li>
+        <li><strong>2026년 12월이 대중교통 40%의 마지막 달입니다.</strong> 2026년 12월 31일까지 사용한 교통비는 결제수단과 관계없이 40%가 적용됩니다.</li>
+        <li><strong>전통시장·문화체육은 추가공제로 한 번 더.</strong> 기본한도를 다 채운 사람은 전통시장(40%)·문화체육(30%) 사용액에 대해 추가한도(2026년 300만·200만 원)를 더 받을 수 있습니다. 단순 수리·보험료·공과금, 신차 구입비는 사용액에서 빠지므로 확인이 필요합니다.</li>
+        <li><strong>연말에 남은 기준을 점검하세요.</strong> 12월 카드값이 나온 뒤 문턱까지 남은 금액을 계산해 남은 기간 지출을 조정하면 공제액을 늘릴 수 있습니다.</li>
+      </ul>
+
+      <h2>자주 묻는 질문</h2>
+      <div class="faq">
+        <details>
+          <summary>카드 소득공제는 세금을 얼마나 돌려주나요?</summary>
+          <div class="a"><p>소득공제는 세금을 그대로 돌려주는 것이 아니라 과세표준을 줄여 주는 제도입니다. 예상 절세액은 소득공제액에 내 한계세율을 곱해서 계산합니다. 예를 들어 소득공제액이 300만 원이고 한계세율이 15%라면 소득세 약 45만 원, 지방소득세를 포함하면 약 49만 5,000원을 아낄 수 있습니다.</p></div>
+        </details>
+        <details>
+          <summary>총급여 25% 문턱은 어떻게 채우나요?</summary>
+          <div class="a"><p>신용카드·체크카드·선불카드·현금영수증 사용액을 모두 합해 연간 총급여의 25%를 넘어야 초과분부터 공제가 시작됩니다. 문턱까지는 공제율이 낮은 신용카드(15%)로 채우고, 문턱을 넘는 금액부터는 체크카드·현금영수증(30%)을 쓰는 것이 유리합니다.</p></div>
+        </details>
+        <details>
+          <summary>2027년부터 대중교통 40% 소득공제가 없어지나요?</summary>
+          <div class="a"><p>네. 2026년 12월 2일 국회를 통과한 조세특례제한법 개정에 따라 2027년 1월 1일 이후 사용분부터 대중교통 40% 우대가 폐지되어 신용카드 15%, 체크카드·현금영수증 30%로 계산됩니다. 2026년 12월 31일까지 사용한 교통비는 2027년 1~2월 연말정산에서 종전처럼 40%가 적용됩니다.</p></div>
+        </details>
+        <details>
+          <summary>문화체육 30% 공제는 누가 받을 수 있나요?</summary>
+          <div class="a"><p>2026년 사용분은 총급여 7,000만 원 이하 근로자만 도서·신문·공연·영화·박물관·미술관·수영장·체력단련장 사용액에 30% 공제를 받을 수 있습니다. 2027년 사용분부터는 총급여 제한이 폐지되어 7,000만 원을 넘는 근로자도 받을 수 있습니다.</p></div>
+        </details>
+        <details>
+          <summary>자녀가 있으면 공제 한도가 늘어나나요?</summary>
+          <div class="a"><p>네. 2026년 사용분부터 기본공제 한도가 자녀 수에 따라 늘어납니다. 총급여 7,000만 원 이하는 자녀 1명 350만 원, 2명 이상 400만 원이고, 7,000만 원 초과는 자녀 1명 275만 원, 2명 이상 300만 원입니다.</p></div>
+        </details>
+        <details>
+          <summary>2027년 추가공제 한도는 어떻게 되나요?</summary>
+          <div class="a"><p>2027년 사용분부터 추가공제 대상에서 대중교통이 빠지고 전통시장·문화체육만 남습니다. 추가공제 한도는 총급여 7,000만 원 이하 200만 원, 7,000만 원 초과 100만 원으로 2026년보다 100만 원씩 줄어듭니다.</p></div>
+        </details>
+      </div>
+
+      <div class="sources">
+        <strong>자료 출처 및 기준일</strong>
+        <ul>
+          <li>조세특례제한법 제126조의2(신용카드 등 사용금액에 대한 소득공제)·같은 법 시행령 제121조의2 (법제처 국가법령정보센터, 2026-12-08 확인)</li>
+          <li>조세특례제한법 일부개정법률안(대안, 의안 2223419, 2026-12-02 국회 본회의 통과) — 대중교통 40% 폐지, 추가공제 한도 조정, 문화체육 소득요건 폐지</li>
+          <li>국세청 「연말정산 종합 안내」, 대한민국 정책브리핑 「올해 달라진 연말정산 혜택」(2026-12-16)</li>
+        </ul>
+        이 계산기는 2026년 귀속(2026년 사용분)과 2027년 사용분 개정법을 단순화한 참고용 도구입니다. 실제 연말정산은 회사·국세청 간소화 자료와 개인별 공제 상황에 따라 달라질 수 있습니다.
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-links">
+      <a href="about.html">소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="contact.html">문의</a>
+    </div>
+    <p>데일리픽 계산기는 입력한 값을 서버로 전송하지 않고 브라우저에서만 계산합니다. 계산 결과는 참고용이며 법적·재무적 조언이 아닙니다.</p>
+    <p>© 2026–2027 데일리픽 연구소 · dailypick_lab1@naver.com</p>
+  </div>
+</footer>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/calc-card.js"></script>
+<script>
+(function () {
+  'use strict';
+  var api = window.DailyPick.card;
+  var DP = window.DP, $ = DP.$;
+  var form = $('#card-form');
+  var elSalary = $('#salary'), elCredit = $('#credit'), elCheck = $('#check'), elTransit = $('#transit'), elTransitPay = $('#transitPay');
+  var elMarket = $('#market'), elCulture = $('#culture'), elChildren = $('#children'), elRate = $('#rate');
+  var out = $('#result'), yearNotice = $('#yearNotice');
+
+  function year() {
+    var c = document.querySelector('input[name="year"]:checked');
+    return c ? Number(c.value) : 2026;
+  }
+  function mw(x) { return DP.fmtNum(x, 1) + '만 원'; }
+  function row(label, value, cls) {
+    return '<li class="' + (cls || '') + '"><span class="k">' + label + '</span><span class="v">' + value + '</span></li>';
+  }
+
+  function render() {
+    var y = year();
+    var r = api.calc({
+      year: y,
+      salary: DP.num(elSalary, 0),
+      credit: DP.num(elCredit, 0),
+      check: DP.num(elCheck, 0),
+      transit: DP.num(elTransit, 0),
+      transitPay: elTransitPay.value,
+      market: DP.num(elMarket, 0),
+      culture: DP.num(elCulture, 0),
+      children: Number(elChildren.value),
+      rate: parseFloat(elRate.value)
+    });
+
+    elTransitPay.disabled = (y === 2026);
+
+    var html = '';
+    html += '<span class="result-head">' + (y === 2026 ? '2026년 사용분 · 2027년 1~2월 연말정산 기준' : '2027년 사용분 · 개정 기준 (2028년 초 정산)') + '</span>';
+    html += '<div class="result-label">예상 카드 소득공제액</div>';
+    html += '<div class="result-value">' + mw(r.totalDeduction) + '</div>';
+    html += '<p class="result-sub">예상 절세액 약 ' + DP.fmtWon(r.savedTaxLocal * 10000) + ' (한계세율 ' + DP.fmtNum(r.rate * 100, 0) + '% · 지방소득세 포함)</p>';
+
+    if (!r.thresholdMet) {
+      html += '<div class="notice" style="margin-top:6px;">총 사용액 ' + mw(r.totalUsage) + '이 총급여 25% 문턱(' + mw(r.threshold) + ')에 ' + mw(r.shortfall) + ' 부족해 소득공제액이 0원입니다.</div>';
+    }
+
+    html += '<ul class="breakdown">';
+    html += row('총 사용액 (문턱 ' + mw(r.threshold) + ')', mw(r.totalUsage));
+    html += row('문턱 통과 여부', r.thresholdMet ? '통과 (' + r.thresholdStage + ' 순서로 차감)' : '미달 · ' + mw(r.shortfall) + ' 부족');
+    html += row('공제율별 공제액 합계', mw(r.gross));
+    html += row('최저사용금액 차감', '− ' + mw(r.thresholdDeducted));
+    html += row('기본공제 (한도 ' + mw(r.limitBasic) + ')', mw(r.basicDeduction));
+    html += row('추가공제 (대상 ' + mw(r.addTarget) + ' · 한도 ' + mw(r.limitAdd) + ')', mw(r.addDeduction));
+    html += row('총 소득공제액', mw(r.totalDeduction), 'total');
+    html += '</ul>';
+
+    html += '<h3 style="font-size:.98rem;margin:20px 0 8px;">공제율별 내역</h3>';
+    html += '<div class="table-wrap compact"><table><thead><tr><th>구분</th><th class="num">사용액</th><th class="num">공제율</th><th class="num">공제액</th></tr></thead><tbody>';
+    html += '<tr><td>신용카드</td><td class="num">' + mw(r.usage.credit) + '</td><td class="num">15%</td><td class="num">' + mw(r.parts.credit) + '</td></tr>';
+    html += '<tr><td>체크·선불·현금영수증</td><td class="num">' + mw(r.usage.check) + '</td><td class="num">30%</td><td class="num">' + mw(r.parts.check) + '</td></tr>';
+    html += '<tr><td>대중교통</td><td class="num">' + mw(r.usage.transitSpecial) + '</td><td class="num">' + (y === 2026 ? '40%' : '결제수단 공제율로 반영') + '</td><td class="num">' + mw(r.parts.transit) + '</td></tr>';
+    html += '<tr><td>전통시장</td><td class="num">' + mw(r.usage.marketSpecial) + '</td><td class="num">40%</td><td class="num">' + mw(r.parts.market) + '</td></tr>';
+    html += '<tr><td>문화체육</td><td class="num">' + mw(r.usage.cultureSpecial) + '</td><td class="num">' + (r.cultureEligible ? '30%' : '별도 30% 미적용 (총급여 7천만 초과)') + '</td><td class="num">' + mw(r.parts.culture) + '</td></tr>';
+    html += '</tbody></table></div>';
+    html += '<p class="result-note">문턱(총급여 25%)은 공제율이 낮은 신용카드 → 체크·현금영수증(+문화체육) → 전통시장·대중교통 순서로 차감합니다. 2027년 사용분은 대중교통이 결제수단 공제율에 합산되고, 문화체육 30%의 총급여 제한이 폐지됩니다. 연금저축·의료비 등 다른 공제와의 소득공제 종합한도(2,500만 원)는 반영하지 않았습니다.</p>';
+    out.innerHTML = html;
+
+    if (y === 2026) {
+      yearNotice.innerHTML = '<strong>2026년 사용분 기준입니다.</strong> 대중교통은 결제수단과 관계없이 40%, 문화체육 30%는 총급여 7,000만 원 이하만, 추가공제 한도는 300만·200만 원이 적용됩니다. 2026년 12월 31일까지 사용한 금액이 대상입니다.';
+    } else {
+      yearNotice.innerHTML = '<strong>2027년 개정 기준입니다.</strong> 2027년 1월 1일 이후 사용분부터 대중교통 40% 우대가 폐지되어 신용카드 15%·체크카드·현금영수증 30%로 계산되고, 추가공제 한도는 200만·100만 원으로 줄어듭니다. 문화체육 30%는 총급여 제한 없이 적용됩니다. 시행령·국세청 안내에 따라 세부 문구가 확정될 수 있습니다.';
+    }
+  }
+
+  form.addEventListener('input', function (e) { if (e.target !== elTransitPay) render(); });
+  form.addEventListener('change', render);
+  render();
+})();
+</script>
+</body>
+</html>

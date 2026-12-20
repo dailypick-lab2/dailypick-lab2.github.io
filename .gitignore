@@ -1,0 +1,5 @@
+# 로컬 검증용 폴더 — 배포 대상에서 제외
+tests/
+*.pyc
+__pycache__/
+.DS_Store
